@@ -1,0 +1,15 @@
+{
+  "name": "衣境主理人 · 女装经营实战课",
+  "short_name": "衣境主理人",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#1F1D1B",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
