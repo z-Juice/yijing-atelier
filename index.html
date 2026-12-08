@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#FAF8F5" />
-  <title>衣境主理人 · Day 1 进店5秒识人与跨龄高信任破冰</title>
+  <title>衣境主理人 · Day 2 无上新清货期破局 × 老客留店成交硬核术</title>
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png" />
   <link rel="manifest" href="manifest.json" />
@@ -53,6 +53,8 @@
     }
     .tab-panel { display: none !important; }
     .tab-panel.active { display: block !important; }
+    .day-pane { display: none !important; }
+    .day-pane.active { display: block !important; }
     .slide-card { display: none; }
     .slide-card.active { display: block; animation: cardIn 0.22s ease-out; }
     @keyframes cardIn {
@@ -84,610 +86,651 @@
         <span class="font-serif font-bold text-sm tracking-wide whitespace-nowrap">衣境主理人</span>
       </div>
       <nav class="flex items-center gap-1.5 shrink-0" aria-label="主导航">
-        <button type="button" data-tab="lesson" class="nav-tab px-3 py-1 rounded-full text-xs font-semibold border transition whitespace-nowrap pill-active">Day 1</button>
+        <button type="button" data-tab="lesson" class="nav-tab px-3 py-1 rounded-full text-xs font-semibold border transition whitespace-nowrap pill-active">刷课</button>
         <button type="button" data-tab="toolbox" class="nav-tab px-3 py-1 rounded-full text-xs font-semibold border transition whitespace-nowrap pill-idle">工具箱</button>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-md w-full mx-auto px-4 pt-3.5 pb-10">
+  <main class="max-w-md w-full mx-auto px-4 pt-3 pb-10">
 
-    <!-- ==================== TAB 1: OFFICIAL DAY 1 (20 FOCUSED CARDS) ==================== -->
+    <!-- ==================== TAB 1: LESSON ==================== -->
     <section id="panel-lesson" class="tab-panel active">
 
-      <!-- Progress Bar + Counter + Voice -->
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <div class="flex-1 flex items-center gap-0.5" id="stepDots"></div>
-        <span id="stepCounter" class="text-[11px] font-bold text-muted shrink-0 tabular-nums">1 / 20</span>
-        <button type="button" id="speakBtn" class="px-2.5 py-1 rounded-full bg-white border border-linen text-[11px] font-medium text-espresso hover:border-burgundy transition shrink-0 whitespace-nowrap">
-          🔊 听这页
-        </button>
+      <!-- Compact Day Switcher (Today + History Review) -->
+      <div class="flex items-center gap-1.5 mb-3">
+        <button type="button" data-day="day2" class="day-switch flex-1 py-1.5 px-3 rounded-full text-xs font-semibold border transition whitespace-nowrap pill-active">🔥 Day 2 · 今日硬核课</button>
+        <button type="button" data-day="day1" class="day-switch px-3.5 py-1.5 rounded-full text-xs font-semibold border transition whitespace-nowrap pill-idle">📖 Day 1 复习</button>
       </div>
 
-      <!-- ===== CARD 1: COVER ===== -->
-      <div class="slide-card active" data-step="0">
-        <div class="bg-white rounded-3xl overflow-hidden border border-linen card-shadow">
-          <div class="relative h-72 overflow-hidden bg-sand">
-            <img src="assets/day01/look_grey.jpg" alt="2026冬爆款炭灰格雷系穿搭" class="w-full h-full object-cover object-top" />
-            <div class="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/25 to-transparent"></div>
-            <div class="absolute bottom-4 left-4 right-4 text-ivory">
-              <span class="inline-block text-[11px] px-2 py-0.5 rounded-full bg-burgundy text-white font-medium mb-1.5">Day 1 / 60 · U1 跨龄识人与破冰（20卡）</span>
-              <h1 class="font-serif text-xl font-bold leading-snug">进店5秒识人 × 20–50岁高信任破冰</h1>
-              <p class="text-xs text-linen/90 mt-1">识人3信号 · 3龄段实拍密码 · 破“随便看看” · 陪逛者攻防</p>
-            </div>
-          </div>
-          <div class="p-4 space-y-2.5">
-            <div class="text-xs font-semibold text-espresso">开课前点 1–2 个你想优先强化的方向（自动写入打卡报告）：</div>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" data-focus="2026爆款审美" class="focus-chip px-3 py-1.5 rounded-full text-xs font-medium border border-linen bg-ivory text-espresso transition">🔥 爆款审美</button>
-              <button type="button" data-focus="卖场陈列调改" class="focus-chip px-3 py-1.5 rounded-full text-xs font-medium border border-linen bg-ivory text-espresso transition">🛍️ 卖场陈列</button>
-              <button type="button" data-focus="盘活滞销连带" class="focus-chip px-3 py-1.5 rounded-full text-xs font-medium border border-linen bg-ivory text-espresso transition">💎 滞销与连带</button>
-              <button type="button" data-focus="高客单防退换" class="focus-chip px-3 py-1.5 rounded-full text-xs font-medium border border-linen bg-ivory text-espresso transition">💬 高客单防退换</button>
-              <button type="button" data-focus="未来独立开店" class="focus-chip px-3 py-1.5 rounded-full text-xs font-medium border border-linen bg-ivory text-espresso transition">🏠 独立开店</button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <!-- ========== DAY 2 ACTIVE DECK (20 HARDCORE CARDS) ========== -->
+      <div id="pane-day2" class="day-pane active">
 
-      <!-- ===== CARD 2: WHY MULTI-STYLE STORES LOSE SALES IN 30s ===== -->
-      <div class="slide-card" data-step="1">
-        <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-4">
-          <div>
-            <span class="text-xs font-bold text-burgundy">⚡ 开篇定调 · 20–50岁多风格店的最大隐形漏斗</span>
-            <h2 class="font-serif text-lg font-bold mt-1">80% 的丢单，其实发生在进店前 30 秒</h2>
-          </div>
-          <div class="space-y-2.5 text-xs">
-            <div class="p-3.5 rounded-2xl bg-roseLight/70 border border-burgundy/20">
-              <div class="font-bold text-burgundy mb-1">❌ 为什么“一套话术打天下”必死？</div>
-              <p class="text-espresso leading-relaxed">对 25 岁夸“保暖耐穿”，她觉得土；对 45 岁夸“爆款显年轻”，她觉得被冒犯；对 35 岁职场客贴身紧跟，她扭头就走。</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-sageLight/80 border border-sage/25">
-              <div class="font-bold text-sage mb-1">✅ 今天 20 卡只打透一件事</div>
-              <p class="text-espresso leading-relaxed">练出资深主理人的<strong>“5秒识人雷达”</strong>：不用问预算、不引起防御，开口第一句就说到她心坎上，把试穿率拉高一倍。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== CARD 3: SILENT SIGNAL 1 ===== -->
-      <div class="slide-card" data-step="2">
-        <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-4">
-          <div>
-            <span class="text-xs font-bold text-burgundy">🔍 黄金5秒识人 ① / 3</span>
-            <h2 class="font-serif text-lg font-bold mt-1">先看鞋、包、首饰——3秒锁定预算与风格</h2>
-          </div>
-          <p class="text-xs text-muted leading-relaxed">衣服可能随手穿旧的，但<strong>鞋包与首饰最诚实</strong>，直接暴露她的日常消费层级和审美偏好：</p>
-          <div class="space-y-2.5 text-xs">
-            <div class="p-3.5 rounded-2xl bg-ivory border border-linen">
-              <div class="font-bold text-espresso mb-0.5">👜 真皮包 / 极简金饰 / 质感乐福靴</div>
-              <p class="text-muted">重剪裁与面料，对 699–1500+ 高客单接受度高 → 直接推双面呢、皮毛一体、重磅羊绒，绝不先推引流低价款。</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-ivory border border-linen">
-              <div class="font-bold text-espresso mb-0.5">👟 潮流运动鞋 / 帆布或设计感小包</div>
-              <p class="text-muted">重松弛感与时髦度 → 切入 2026 炭灰格雷叠穿、阔腿裤与亮色围巾配饰，用“出片感”撬动下单。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== CARD 4: SILENT SIGNAL 2 ===== -->
-      <div class="slide-card" data-step="3">
-        <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-4">
-          <div>
-            <span class="text-xs font-bold text-burgundy">🔍 黄金5秒识人 ② / 3</span>
-            <h2 class="font-serif text-lg font-bold mt-1">盯住她的手：先翻吊牌，还是先摸面料？</h2>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5 text-xs">
-            <div class="p-3.5 rounded-2xl bg-goldLight/70 border border-gold/30 space-y-1.5">
-              <div class="font-bold text-espresso">🏷️ 先翻吊牌看价格</div>
-              <p class="text-muted leading-relaxed"><strong>价格敏感型</strong>。别一上来猛夸多贵多奢华，马上切入<strong>“一衣多穿算穿率”</strong>与<strong>“组合满减/换购划算”</strong>。</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-sageLight/80 border border-sage/30 space-y-1.5">
-              <div class="font-bold text-sage">✋ 先搓面料看走线</div>
-              <p class="text-espresso leading-relaxed"><strong>懂货品质型</strong>。她最怕买到化纤廉价货，直接切入<strong>含毛量、手工归拔肩线、上身轻重</strong>，瞬间建立专业信任。</p>
-            </div>
-          </div>
-          <div class="p-3 rounded-2xl bg-ivory border border-linen text-xs text-espresso">
-            💡 <strong>店长习惯：</strong>看懂手部动作，比问十句“您想看什么价位的”高级一百倍。
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== CARD 5: SILENT SIGNAL 3 ===== -->
-      <div class="slide-card" data-step="4">
-        <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-4">
-          <div>
-            <span class="text-xs font-bold text-burgundy">🔍 黄金5秒识人 ③ / 3</span>
-            <h2 class="font-serif text-lg font-bold mt-1">抓准步速与“停留 5 秒”黄金出击窗</h2>
-          </div>
-          <div class="space-y-2.5 text-xs">
-            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-ivory border border-linen">
-              <span class="text-base shrink-0">🚶🏻‍♀️</span>
-              <div>
-                <div class="font-bold text-espresso">快步直奔某个色系/品类</div>
-                <p class="text-muted mt-0.5">带着明确任务来的（如明天开会/相亲/买年会战袍）。立刻一句精准问需求：“您是看通勤穿还是周末聚会穿？我帮您直接挑版型最正的。”</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-roseLight/70 border border-burgundy/20">
-              <span class="text-base shrink-0">⏱️</span>
-              <div>
-                <div class="font-bold text-burgundy">慢逛扫货 → 停留超 5 秒 / 拎起衣架</div>
-                <p class="text-espresso mt-0.5">前 30 秒绝不贴身紧逼！一旦她在某件单品前<strong>停住超过 5 秒或眼神回看</strong>，立刻顺手递上配好色的内搭/围巾切入。</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== CARD 6: VISUAL CASE 1 (20-29yo) ===== -->
-      <div class="slide-card" data-step="5">
-        <div class="bg-white rounded-3xl overflow-hidden border border-linen card-shadow">
-          <div class="p-4 pb-2 flex items-center justify-between">
-            <span class="text-xs font-bold text-burgundy">✨ 跨龄实拍① · 20–29岁（氛围时髦层）</span>
-            <span class="text-[11px] text-muted">2026冬爆款</span>
-          </div>
-          <div class="px-4">
-            <div class="rounded-2xl overflow-hidden border border-linen h-68 sm:h-72 bg-sand">
-              <img src="assets/day01/look_grey.jpg" alt="20-29岁炭灰格雷系穿搭" class="w-full h-full object-cover object-top" />
-            </div>
-          </div>
-          <div class="p-4 space-y-2 text-xs">
-            <div class="p-2.5 rounded-xl bg-ivory border border-linen"><strong>🎯 买单密码：</strong>上身出片、显瘦有松弛感、像小红书博主。</div>
-            <div class="p-2.5 rounded-xl bg-sageLight/80 border border-sage/25 text-espresso">
-              <strong>💬 高阶第一句：</strong>“这件炭灰漏斗领特别显脸小，里面露一点白衬衫边、搭条酒红围巾出片感直接拉满，要不随手披一下？”
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== CARD 7: VISUAL CASE 2 (30-39yo) ===== -->
-      <div class="slide-card" data-step="6">
-        <div class="bg-white rounded-3xl overflow-hidden border border-linen card-shadow">
-          <div class="p-4 pb-2 flex items-center justify-between">
-            <span class="text-xs font-bold text-burgundy">✨ 跨龄实拍② · 30–39岁（质感多穿层）</span>
-            <span class="text-[11px] text-muted">轻熟同色系叠穿</span>
-          </div>
-          <div class="px-4">
-            <div class="rounded-2xl overflow-hidden border border-linen h-68 sm:h-72 bg-sand">
-              <img src="assets/day01/look_oatmeal.jpg" alt="30-39岁燕麦色同色系冬装叠穿" class="w-full h-full object-cover object-top" />
-            </div>
-          </div>
-          <div class="p-4 space-y-2 text-xs">
-            <div class="p-2.5 rounded-xl bg-ivory border border-linen"><strong>🎯 买单密码：</strong>不费力的高级质感、上班周末一衣多穿、省心耐看。</div>
-            <div class="p-2.5 rounded-xl bg-sageLight/80 border border-sage/25 text-espresso">
-              <strong>💬 高阶第一句：</strong>“这件燕麦双面呢上身特别轻不压肩，周一配西裤开会很干练，周末换件软糯针织加围巾就特温柔，冬天穿率最高。”
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== CARD 8: VISUAL CASE 3 (40-50yo) ===== -->
-      <div class="slide-card" data-step="7">
-        <div class="bg-white rounded-3xl overflow-hidden border border-linen card-shadow">
-          <div class="p-4 pb-2 flex items-center justify-between">
-            <span class="text-xs font-bold text-burgundy">✨ 跨龄实拍③ · 40–50岁（减龄体面层）</span>
-            <span class="text-[11px] text-muted">2026巧克力美拉德</span>
-          </div>
-          <div class="px-4">
-            <div class="rounded-2xl overflow-hidden border border-linen h-68 sm:h-72 bg-sand">
-              <img src="assets/day01/look_maillard.jpg" alt="40-50岁巧克力皮毛一体配香槟缎面穿搭" class="w-full h-full object-cover object-top" />
-            </div>
-          </div>
-          <div class="p-4 space-y-2 text-xs">
-            <div class="p-2.5 rounded-xl bg-ivory border border-linen"><strong>🎯 买单密码：</strong>提气色、藏腰腹肉、显贵有分寸感（绝不装嫩）。</div>
-            <div class="p-2.5 rounded-xl bg-sageLight/80 border border-sage/25 text-espresso">
-              <strong>💬 高阶第一句：</strong>“姐您肤色衬暖色！这件巧克力短外套里配香槟缎面打在脸边特提气色，短款配高腰垂感裤既精神又不压身高。”
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== CARD 9: INTERACTIVE AGE COMPARISON ===== -->
-      <div class="slide-card" data-step="8">
-        <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
-          <div>
-            <span class="text-xs font-bold text-burgundy">🎯 跨龄红黑榜 · 点击年龄切换</span>
-            <h2 class="font-serif text-lg font-bold mt-1">一秒查清：绝对禁忌雷区 vs 黄金切入单品</h2>
-          </div>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-age="20s" class="age-tab py-2 rounded-2xl text-xs font-bold border transition pill-active">20–29岁</button>
-            <button type="button" data-age="30s" class="age-tab py-2 rounded-2xl text-xs font-bold border transition pill-idle">30–39岁</button>
-            <button type="button" data-age="40s" class="age-tab py-2 rounded-2xl text-xs font-bold border transition pill-idle">40–50岁</button>
-          </div>
-          <div id="ageCardBody" class="space-y-2"></div>
-        </div>
-      </div>
-
-      <!-- ===== CARD 10: BREAKING "JUST LOOKING" ===== -->
-      <div class="slide-card" data-step="9">
-        <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
-          <div>
-            <span class="text-xs font-bold text-burgundy">🛡️ 破冰核心技 · 化解“我就随便看看”</span>
-            <h2 class="font-serif text-lg font-bold mt-1">3 步无压破冰法：不惹烦、还能把人留住</h2>
-          </div>
-          <div class="space-y-2.5 text-xs">
-            <div class="p-3 rounded-2xl bg-ivory border border-linen">
-              <div class="font-bold text-espresso mb-0.5">第 1 步：立刻退后两步卸掉防御</div>
-              <p class="text-muted">身体微侧退两步，面带微笑说：“好的您慢慢逛，完全没关系~”（让顾客瞬间放松警惕）</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-ivory border border-linen">
-              <div class="font-bold text-espresso mb-0.5">第 2 步：顺手给 1 句“区域导览”建立专业感</div>
-              <p class="text-muted">“左手边是刚到的 2026 格雷系叠穿，右手边是轻熟双面呢和皮毛一体，需要拿尺码随时叫我。”</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-sageLight/80 border border-sage/25">
-              <div class="font-bold text-sage mb-0.5">第 3 步：3 米外余光盯“5 秒停留”二次切入</div>
-              <p class="text-espresso">她摸起某件大衣停住 5 秒时，不问“喜欢吗”，直接递出体验：“这件看着厚，其实特轻，您可以单手拎一下分量~”</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== CARD 11: 3 GOLDEN HOOKS (INTERACTIVE FLIP) ===== -->
-      <div class="slide-card" data-step="10">
-        <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3">
-          <div>
-            <span class="text-xs font-bold text-burgundy">🪝 高阶破冰钩子 · 点击翻看 3 句万能开场</span>
-            <h2 class="font-serif text-lg font-bold mt-1">永远别问“您想看点什么？”，换成这 3 种钩子</h2>
-          </div>
-          <div class="space-y-2.5">
-            <button type="button" class="reveal-card w-full text-left p-3.5 rounded-2xl border border-linen bg-ivory hover:border-burgundy transition">
-              <div class="flex items-center justify-between">
-                <span class="text-sm font-bold text-espresso">钩子①：夸她身上的具体单品</span>
-                <span class="signal-badge text-[11px] text-burgundy font-semibold">点击翻看</span>
-              </div>
-              <div class="signal-body hidden mt-2 pt-2 border-t border-linen text-xs text-espresso leading-relaxed">
-                不要泛泛夸“您真漂亮”！具体夸：“您今天这双勃艮第短靴颜色太绝了，正好跟我们这件炭灰大衣是绝配！”（具体赞美 = 真诚专业）
-              </div>
-            </button>
-            <button type="button" class="reveal-card w-full text-left p-3.5 rounded-2xl border border-linen bg-ivory hover:border-burgundy transition">
-              <div class="flex items-center justify-between">
-                <span class="text-sm font-bold text-espresso">钩子②：邀请她“动手摸/拎一下”</span>
-                <span class="signal-badge text-[11px] text-burgundy font-semibold">点击翻看</span>
-              </div>
-              <div class="signal-body hidden mt-2 pt-2 border-t border-linen text-xs text-espresso leading-relaxed">
-                心理学规律：顾客一旦亲手摸到好面料，心理拥有感立刻飙升！“这件含羊绒完全不扎手，您用手腕内侧感受下那个软糯度~”
-              </div>
-            </button>
-            <button type="button" class="reveal-card w-full text-left p-3.5 rounded-2xl border border-linen bg-ivory hover:border-burgundy transition">
-              <div class="flex items-center justify-between">
-                <span class="text-sm font-bold text-espresso">钩子③：给 1 个具体穿着画面</span>
-                <span class="signal-badge text-[11px] text-burgundy font-semibold">点击翻看</span>
-              </div>
-              <div class="signal-body hidden mt-2 pt-2 border-t border-linen text-xs text-espresso leading-relaxed">
-                “马上元旦春节走亲戚聚会，这件里面配个浅米高领，脱掉外套在室内照样特别体面显白。”
-              </div>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== CARD 12: HANDLING COMPANIONS (PRO LEVEL!) ===== -->
-      <div class="slide-card" data-step="11">
-        <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
-          <div>
-            <span class="text-xs font-bold text-burgundy">👥 店长深水区 · 同行陪逛者攻防术</span>
-            <h2 class="font-serif text-lg font-bold mt-1">顾客自己挺喜欢，结果被同行的人一句搅黄？</h2>
-          </div>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-comp="friend" class="comp-tab py-2 rounded-xl text-xs font-bold border transition pill-active">闺蜜陪逛</button>
-            <button type="button" data-comp="husband" class="comp-tab py-2 rounded-xl text-xs font-bold border transition pill-idle">老公/男友</button>
-            <button type="button" data-comp="family" class="comp-tab py-2 rounded-xl text-xs font-bold border transition pill-idle">母女同逛</button>
-          </div>
-          <div id="compCardBody" class="space-y-2.5"></div>
-        </div>
-      </div>
-
-      <!-- ===== CARD 13: FITTING ROOM 3-SECOND MICRO-EXPRESSION ===== -->
-      <div class="slide-card" data-step="12">
-        <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
-          <div>
-            <span class="text-xs font-bold text-burgundy">🪞 试衣间门口 · 3秒微动作读心术</span>
-            <h2 class="font-serif text-lg font-bold mt-1">拉开门帘第一秒，看她先盯镜子哪里！</h2>
-          </div>
-          <div class="space-y-2 text-xs">
-            <div class="p-3 rounded-2xl bg-ivory border border-linen flex items-start gap-2.5">
-              <span class="font-bold text-burgundy shrink-0">手往下扯衣摆</span>
-              <span class="text-espresso">→ 担心显胯宽或小肚子！立刻递高腰垂感裤或敞穿长马甲纵向修饰。</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-ivory border border-linen flex items-start gap-2.5">
-              <span class="font-bold text-burgundy shrink-0">频繁侧身看背</span>
-              <span class="text-espresso">→ 嫌肩厚或显臃肿！立刻帮她卷起半截袖口露手腕 + 拉开拉链定高腰。</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-ivory border border-linen flex items-start gap-2.5">
-              <span class="font-bold text-burgundy shrink-0">凑近镜子看脸</span>
-              <span class="text-espresso">→ 觉得颜色压肤色显暗沉！立刻拿浅米/奶白围巾或 V 领内搭往脸下垫。</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== CARD 14: REAL PHOTO FITTING RESCUE ===== -->
-      <div class="slide-card" data-step="13">
-        <div class="bg-white rounded-3xl overflow-hidden border border-linen card-shadow">
-          <div class="p-4 pb-2 flex items-center justify-between">
-            <span class="text-xs font-bold text-burgundy">👀 试衣间救单实拍 · 羽绒服 3 秒去臃肿</span>
-            <span class="text-[11px] text-muted">同人同款对比</span>
-          </div>
-          <div class="px-4">
-            <div class="relative rounded-2xl overflow-hidden border border-linen bg-sand">
-              <img src="assets/day01/look_puffer.jpg" alt="羽绒服显胖与显瘦对比实拍" class="w-full h-auto max-w-full block" />
-              <div class="absolute bottom-2 left-2 right-2 grid grid-cols-2 gap-2">
-                <div class="bg-espresso/80 backdrop-blur text-ivory text-[11px] font-semibold py-1 px-2 rounded-lg text-center">❌ 拉链全拉 · 五五分显壮</div>
-                <div class="bg-sage/90 backdrop-blur text-white text-[11px] font-semibold py-1 px-2 rounded-lg text-center">✅ 敞开+高腰+斜挎显瘦</div>
-              </div>
-            </div>
-          </div>
-          <div class="p-4">
-            <p class="text-xs text-espresso leading-relaxed bg-ivory p-3 rounded-2xl border border-linen">
-              <strong>救单口诀：</strong>顾客穿羽绒服皱眉，绝不盲目换大码！帮她<strong>敞开拉链 + 塞衣角抬高腰线 + 递一只斜挎包切割上半身宽度</strong>，镜子里立马瘦 5 斤。
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== CARD 15: NATURAL WECHAT CAPTURE ===== -->
-      <div class="slide-card" data-step="14">
-        <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
-          <div>
-            <span class="text-xs font-bold text-burgundy">💌 离店防流失 · 3句零推销感加微信话术</span>
-            <h2 class="font-serif text-lg font-bold mt-1">哪怕今天没买，也要用“利他理由”留下人</h2>
-          </div>
-          <div class="space-y-2 text-xs">
-            <div class="p-3 rounded-2xl bg-roseLight/60 border border-burgundy/20">
-              <div class="font-bold text-burgundy mb-0.5">❌ 拒加率 80% 的说法</div>
-              <p class="text-muted">“美女加个微信吧，我们朋友圈每天发新款哦~”</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-sageLight/80 border border-sage/25 space-y-1.5">
-              <div class="font-bold text-sage">✅ 通过率 70%+ 的利他话术（按场景套用）</div>
-              <p class="text-espresso">• <strong>缺码未成交：</strong>“姐您加我一下，周四这件 M 码补货到了我第一时间拍实物给您留着~”</p>
-              <p class="text-espresso">• <strong>已成交高客单：</strong>“这件双面呢打理有小窍门，我加您把洗护卡和 3 套回家搭法发给您！”</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== CARD 16: QUIZ 1 ===== -->
-      <div class="slide-card" data-step="15">
-        <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-burgundy">💬 店长快判 · 第 1 / 4 题</span>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-sand text-espresso">34岁职场客破冰</span>
-          </div>
-          <div class="flex items-start gap-2.5">
-            <div class="w-9 h-9 rounded-full bg-sand flex items-center justify-center text-base shrink-0">👩🏻‍💼</div>
-            <div class="bg-ivory border border-linen rounded-2xl rounded-tl-sm p-3 text-xs sm:text-sm font-medium text-espresso leading-relaxed">
-              干练的 34 岁女客快步进店，你刚走近，她摆手说：“谢谢，我自己随便看看就行。”
-            </div>
-          </div>
-          <div id="quiz1Options" class="space-y-2"></div>
-          <div id="quiz1Feedback"></div>
-        </div>
-      </div>
-
-      <!-- ===== CARD 17: QUIZ 2 ===== -->
-      <div class="slide-card" data-step="16">
-        <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-burgundy">💬 店长快判 · 第 2 / 4 题</span>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-sand text-espresso">45岁试衣间救单</span>
-          </div>
-          <div class="flex items-start gap-2.5">
-            <div class="w-9 h-9 rounded-full bg-sand flex items-center justify-center text-base shrink-0">👩🏻</div>
-            <div class="bg-ivory border border-linen rounded-2xl rounded-tl-sm p-3 text-xs sm:text-sm font-medium text-espresso leading-relaxed">
-              苹果型微胖熟龄客拉上羽绒服拉链皱眉：“穿上显得虎背熊腰的，算了不买了。”
-            </div>
-          </div>
-          <div id="quiz2Options" class="space-y-2"></div>
-          <div id="quiz2Feedback"></div>
-        </div>
-      </div>
-
-      <!-- ===== CARD 18: QUIZ 3 ===== -->
-      <div class="slide-card" data-step="17">
-        <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-burgundy">💬 店长快判 · 第 3 / 4 题</span>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-sand text-espresso">闺蜜陪逛攻防</span>
-          </div>
-          <div class="flex items-start gap-2.5">
-            <div class="w-9 h-9 rounded-full bg-sand flex items-center justify-center text-base shrink-0">👯‍♀️</div>
-            <div class="bg-ivory border border-linen rounded-2xl rounded-tl-sm p-3 text-xs sm:text-sm font-medium text-espresso leading-relaxed">
-              26 岁顾客穿上 699 元炭灰羊毛外套挺喜欢，同行闺蜜突然插嘴：“版型还行，但网上两百多也能买到差不多的吧？”
-            </div>
-          </div>
-          <div id="quiz3Options" class="space-y-2"></div>
-          <div id="quiz3Feedback"></div>
-        </div>
-      </div>
-
-      <!-- ===== CARD 19: QUIZ 4 ===== -->
-      <div class="slide-card" data-step="18">
-        <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-burgundy">💬 店长快判 · 第 4 / 4 题</span>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-sand text-espresso">5秒识人切入</span>
-          </div>
-          <div class="flex items-start gap-2.5">
-            <div class="w-9 h-9 rounded-full bg-sand flex items-center justify-center text-base shrink-0">👜</div>
-            <div class="bg-ivory border border-linen rounded-2xl rounded-tl-sm p-3 text-xs sm:text-sm font-medium text-espresso leading-relaxed">
-              一位背真皮托特包的 42 岁顾客进店，没翻价格吊牌，直接上手搓了一件巧克力皮毛一体外套的毛面，又翻开看了看内衬走线。此时第一句说什么最中靶心？
-            </div>
-          </div>
-          <div id="quiz4Options" class="space-y-2"></div>
-          <div id="quiz4Feedback"></div>
-        </div>
-      </div>
-
-      <!-- ===== CARD 20: DONE + FEEDBACK ===== -->
-      <div class="slide-card" data-step="19">
-        <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
-          <div class="text-center space-y-1">
-            <div class="text-2xl">🎉</div>
-            <h2 class="font-serif text-lg font-bold">正式课 Day 1 通关！</h2>
-            <p class="text-xs text-muted">明天店里挑 1 个动作实战，感受成交变化</p>
-          </div>
-
-          <div class="space-y-2">
-            <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-ivory border border-linen cursor-pointer">
-              <input type="checkbox" class="action-chk mt-0.5 w-4 h-4 accent-[#6E222A] shrink-0" data-label="进店先观察5秒鞋包与手部动作，用3步无压破冰接待3位顾客" />
-              <span class="text-xs font-medium text-espresso leading-relaxed"><strong>实战①：</strong>明天接待 3 位进店客，先观察 5 秒鞋包与手部动作再开口</span>
-            </label>
-            <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-ivory border border-linen cursor-pointer">
-              <input type="checkbox" class="action-chk mt-0.5 w-4 h-4 accent-[#6E222A] shrink-0" data-label="用利他话术（补码通知/发洗护搭配卡）自然加上2位顾客微信" />
-              <span class="text-xs font-medium text-espresso leading-relaxed"><strong>实战②：</strong>用“发洗护卡/留补码”利他理由，自然加上 2 位顾客微信</span>
-            </label>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="text-xs font-semibold text-espresso">正式版 Day 1 的深度和节奏如何？</div>
-            <div class="grid grid-cols-3 gap-2">
-              <button type="button" data-group="feel" data-val="刚好过瘾" class="fb-btn py-2 rounded-xl text-xs border font-medium transition pill-active">👍 刚好过瘾</button>
-              <button type="button" data-group="feel" data-val="想更硬核" class="fb-btn py-2 rounded-xl text-xs border font-medium transition pill-idle">🔥 想更硬核</button>
-              <button type="button" data-group="feel" data-val="略偏多" class="fb-btn py-2 rounded-xl text-xs border font-medium transition pill-idle">⚡ 略偏多</button>
-            </div>
-          </div>
-
-          <input id="painNote" type="text" placeholder="选填：今天店里遇到的真实难题或明天想听的案例" class="w-full rounded-xl border border-linen bg-ivory px-3.5 py-2.5 text-xs text-espresso focus:outline-none focus:border-burgundy" />
-
-          <button type="button" id="copyReportBtn" class="w-full py-3.5 rounded-2xl bg-espresso hover:bg-burgundy text-ivory font-semibold text-sm transition shadow-sm">
-            一键复制 Day 1 打卡报告
+        <!-- Progress Bar + Counter + Voice -->
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex-1 flex items-center gap-0.5" id="stepDots"></div>
+          <span id="stepCounter" class="text-[11px] font-bold text-muted shrink-0 tabular-nums">1 / 20</span>
+          <button type="button" id="speakBtn" class="px-2.5 py-1 rounded-full bg-white border border-linen text-[11px] font-medium text-espresso hover:border-burgundy transition shrink-0 whitespace-nowrap">
+            🔊 听这页
           </button>
-          <p class="text-[11px] text-center text-muted">发给助教后，为你定向生成 Day 2（2026冬爆款审美与60-30-10配色）</p>
+        </div>
+
+        <!-- ===== CARD 1: COVER ===== -->
+        <div class="slide-card active" data-step="0">
+          <div class="bg-white rounded-3xl overflow-hidden border border-linen card-shadow">
+            <div class="relative h-72 overflow-hidden bg-sand">
+              <img src="assets/day02/restyling_layer.jpg" alt="2026冬旧大衣三层露边叠穿爆款示范" class="w-full h-full object-cover object-top" />
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso/92 via-espresso/30 to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 text-ivory">
+                <span class="inline-block text-[11px] px-2 py-0.5 rounded-full bg-burgundy text-white font-medium mb-1.5">Day 2 / 60 · 硬核进阶版（20卡）</span>
+                <h1 class="font-serif text-xl font-bold leading-snug">无上新清货期破局：旧货穿出2026新爆款 × 老客留店硬核术</h1>
+                <p class="text-xs text-linen/90 mt-1">直击上新少·老客溜达就走 · 60-30-10救旧色 · 换购毛利翻倍</p>
+              </div>
+            </div>
+            <div class="p-4 space-y-2.5">
+              <div class="text-xs font-semibold text-espresso">先点 1–2 个你店里这周最卡手的痛点（写入今日打卡）：</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-focus="老客进店逛完就走" class="focus-chip px-3 py-1.5 rounded-full text-xs font-medium border border-linen bg-ivory text-espresso transition">🚶‍♀️ 老客逛完就走</button>
+                <button type="button" data-focus="深色旧款压货难卖" class="focus-chip px-3 py-1.5 rounded-full text-xs font-medium border border-linen bg-ivory text-espresso transition">🧥 深色旧款压货</button>
+                <button type="button" data-focus="断码孤品难消化" class="focus-chip px-3 py-1.5 rounded-full text-xs font-medium border border-linen bg-ivory text-espresso transition">🏷️ 断码孤品难清</button>
+                <button type="button" data-focus="单打折毛利太薄" class="focus-chip px-3 py-1.5 rounded-full text-xs font-medium border border-linen bg-ivory text-espresso transition">💸 打折毛利太薄</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== CARD 2: CORE DIAGNOSIS ===== -->
+        <div class="slide-card" data-step="1">
+          <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-4">
+            <div>
+              <span class="text-xs font-bold text-burgundy">⚡ 资深买手复盘 · 为什么老客进店1分钟就走？</span>
+              <h2 class="font-serif text-lg font-bold mt-1">不是老客没钱买，是触发了“视觉免疫”</h2>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3.5 rounded-2xl bg-roseLight/70 border border-burgundy/20">
+                <div class="font-bold text-burgundy mb-1">❌ 清货期两大隐形失血点</div>
+                <p class="text-espresso leading-relaxed">① <strong>陈列不变：</strong>老客进门3秒扫完入口，大脑判定“全是我上次看过的”→ 直接退出。<br>② <strong>挑剩感：</strong>挂满零散单件+红底清仓牌，老客潜意识觉得“都是别人挑剩的”，宁可不买。</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-sageLight/80 border border-sage/25">
+                <div class="font-bold text-sage mb-1">✅ 今天 20 卡的硬核破局逻辑</div>
+                <p class="text-espresso leading-relaxed"><strong>零进货成本</strong>：用 2026 冬爆款公式把旧货重组出<strong>“伪上新”冲击力</strong> + 3 个老客留店钩子 + 用<strong>换购组合</strong>把毛利拉回 55%+。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== CARD 3: 2026 FW TREND ANCHOR ===== -->
+        <div class="slide-card" data-step="2">
+          <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-4">
+            <div>
+              <span class="text-xs font-bold text-burgundy">📊 2026秋冬真实爆款盘点（买手数据）</span>
+              <h2 class="font-serif text-lg font-bold mt-1">你的压箱旧货，80% 本来就在 2026 流行盘里</h2>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="p-2.5 rounded-2xl bg-ivory border border-linen">
+                <div class="w-8 h-8 rounded-full mx-auto mb-1.5 border border-linen" style="background:#4A3528;"></div>
+                <div class="font-bold text-espresso">巧克力棕</div>
+                <div class="text-[11px] text-burgundy font-semibold">占比 22.5%</div>
+              </div>
+              <div class="p-2.5 rounded-2xl bg-ivory border border-linen">
+                <div class="w-8 h-8 rounded-full mx-auto mb-1.5 border border-linen" style="background:#3B3D40;"></div>
+                <div class="font-bold text-espresso">炭灰格雷</div>
+                <div class="text-[11px] text-burgundy font-semibold">同比 +1.5%</div>
+              </div>
+              <div class="p-2.5 rounded-2xl bg-ivory border border-linen">
+                <div class="w-8 h-8 rounded-full mx-auto mb-1.5 border border-linen" style="background:#6E222A;"></div>
+                <div class="font-bold text-espresso">安可拉酒红</div>
+                <div class="text-[11px] text-burgundy font-semibold">岁末点睛王</div>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-goldLight/70 border border-gold/30 text-xs text-espresso leading-relaxed">
+              <strong>🔥 2026三大飙升材质/单品：</strong>垂感西装阔腿裤（22.3%）、缎面光泽半裙（16.7%）、白府绸衬衫叠穿（10.1%）。<br>
+              <span class="text-muted">结论：旧大衣不是过时，是<strong>少了这三样“2026调味料”</strong>。</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== CARD 4: RESTYLING FORMULA 1 ===== -->
+        <div class="slide-card" data-step="3">
+          <div class="bg-white rounded-3xl overflow-hidden border border-linen card-shadow">
+            <div class="relative h-56 bg-sand">
+              <img src="assets/day02/restyling_layer.jpg" alt="三层露边叠穿示范" class="w-full h-full object-cover object-top" />
+              <span class="absolute top-3 left-3 text-[11px] px-2.5 py-1 rounded-full bg-espresso/85 text-ivory font-semibold">旧货翻新公式 ① · 三层露边法</span>
+            </div>
+            <div class="p-4 space-y-2.5 text-xs">
+              <h2 class="font-serif text-base font-bold text-espresso">死气深灰/黑大衣 → 一秒变 2026 杂志感</h2>
+              <div class="space-y-1.5">
+                <div class="p-2.5 rounded-xl bg-ivory border border-linen"><strong>① 领口露 1cm 白边：</strong>旧毛衣里塞一件白府绸衬衫/白T，瞬间提亮面部去老气。</div>
+                <div class="p-2.5 rounded-xl bg-ivory border border-linen"><strong>② 袖口反折露 2cm：</strong>把大衣袖子微卷，露出内搭针织或衬衫袖口，打破呆板感。</div>
+                <div class="p-2.5 rounded-xl bg-roseLight/70 border border-burgundy/20"><strong>③ 颈间 10% 酒红焦点：</strong>搭一条酒红/正红围巾或红针织披肩，12月岁末转化率极高。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== CARD 5: RESTYLING FORMULA 2 ===== -->
+        <div class="slide-card" data-step="4">
+          <div class="bg-white rounded-3xl overflow-hidden border border-linen card-shadow">
+            <div class="relative h-48 bg-sand">
+              <img src="assets/day02/bundle_display.jpg" alt="哑光针织配缎面半裙3件组货" class="w-full h-full object-cover object-center" />
+              <span class="absolute top-3 left-3 text-[11px] px-2.5 py-1 rounded-full bg-burgundy text-white font-semibold">旧货翻新公式 ② · 材质对冲术</span>
+            </div>
+            <div class="p-4 space-y-2.5 text-xs">
+              <h2 class="font-serif text-base font-bold text-espresso">老气厚针织/旧羽绒 → 靠“光泽对冲”起死回生</h2>
+              <p class="text-muted leading-relaxed">清货期最显廉价的是<strong>“一身全哑光”</strong>（厚毛衣+厚棉裤）。2026 高级买手店全部在用<strong>软硬/哑光×光泽对冲</strong>：</p>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="p-2.5 rounded-xl bg-ivory border border-linen">
+                  <div class="font-bold text-espresso">旧厚针织 / 驼大衣</div>
+                  <div class="text-muted mt-0.5">+ 香槟色/深咖缎面半裙<br>→ 30–50岁贵气感拉满</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-ivory border border-linen">
+                  <div class="font-bold text-espresso">旧短款羽绒服</div>
+                  <div class="text-muted mt-0.5">+ 垂感炭灰西装阔腿裤<br>→ 22–38岁松弛时髦感</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== CARD 6: INTERACTIVE 60-30-10 COLOR RESCUER ===== -->
+        <div class="slide-card" data-step="5">
+          <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
+            <div>
+              <span class="text-xs font-bold text-burgundy">🎨 60-30-10 黄金比例 · 滞销旧色抢救器</span>
+              <h2 class="font-serif text-lg font-bold mt-1">点选你店里最压货的颜色，直接抄急救搭法</h2>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-color="dark" class="color-tab py-2 rounded-xl text-xs font-semibold border transition pill-active">死黑/暗灰</button>
+              <button type="button" data-color="camel" class="color-tab py-2 rounded-xl text-xs font-semibold border transition pill-idle">老气驼/咖</button>
+              <button type="button" data-color="bright" class="color-tab py-2 rounded-xl text-xs font-semibold border transition pill-idle">难卖亮色</button>
+            </div>
+            <div id="colorCardBody" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- ===== CARD 7: 15-MIN PSEUDO-NEW-ARRIVAL VM ===== -->
+        <div class="slide-card" data-step="6">
+          <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
+            <div>
+              <span class="text-xs font-bold text-burgundy">🛍️ 零成本陈列调改 · 每72小时造一次“伪上新”</span>
+              <h2 class="font-serif text-lg font-bold mt-1">15 分钟让老客以为你昨晚刚到新货</h2>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="p-3 rounded-2xl bg-ivory border border-linen flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-espresso text-ivory flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">1</span>
+                <div><strong>入口 2 组模特必换“色块”：</strong>不要只换款式，要换<strong>主色调</strong>（如前3天全燕麦浅色，后3天换炭灰+酒红），老客路过门口余光就会被拽进来。</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-ivory border border-linen flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-espresso text-ivory flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">2</span>
+                <div><strong>把中岛按「外套+内搭+下装」成套挂：</strong>打破“大衣挂一排、毛衣挂一排”的仓库感，视觉直接变买手集合店。</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-roseLight/70 border border-burgundy/20 flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-burgundy text-white flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">3</span>
+                <div><strong>撤掉廉价大红清仓纸：</strong>改用手写/打印米白卡纸写<strong>「主理人精选 · 断码孤品礼遇」</strong>，体面感决定成交客单价。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== CARD 8: KILLING LEFTOVER FEEL ===== -->
+        <div class="slide-card" data-step="7">
+          <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
+            <div>
+              <span class="text-xs font-bold text-burgundy">💎 心理锚点重塑 · 把“挑剩尾货”变“稀缺孤品”</span>
+              <h2 class="font-serif text-lg font-bold mt-1">为什么单件挂着没人摸，配成3件套就秒出？</h2>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-2xl bg-roseLight/70 border border-burgundy/20 space-y-1">
+                <div class="font-bold text-burgundy">❌ 散挂尾货花车</div>
+                <p class="text-espresso leading-relaxed">顾客脑内台词：“这是卖不掉的垃圾码吧？再便宜我也懒得翻。”</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-sageLight/80 border border-sage/30 space-y-1">
+                <div class="font-bold text-sage">✅ 3件组货+码数吊卡</div>
+                <p class="text-espresso leading-relaxed">顾客脑内台词：“全套配好了真好看，而且就剩这1件M码，不买就没了！”</p>
+              </div>
+            </div>
+            <div class="p-3 rounded-2xl bg-ivory border border-linen text-xs text-espresso leading-relaxed">
+              💡 <strong>实操细节：</strong>在孤品衣架颈部挂一张小标签<strong>「仅剩1件 · M码可试」</strong>——把“断码缺点”瞬间反转成<strong>“稀缺捡漏信号”</strong>。
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== CARD 9: REGULAR HOOK 1 ===== -->
+        <div class="slide-card" data-step="8">
+          <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
+            <div>
+              <span class="text-xs font-bold text-burgundy">🪝 留住老客硬核钩子 ① / 3 · 衣柜续命法</span>
+              <h2 class="font-serif text-lg font-bold mt-1">别跟老客说“今天打折”，要提她买过的旧衣！</h2>
+            </div>
+            <p class="text-xs text-muted">老客进店溜达一圈就走，是因为她觉得<strong>“我衣柜里已经够多了”</strong>。点开看主理人怎么 1 句话把她按进试衣间：</p>
+            <button type="button" class="reveal-card w-full text-left p-4 rounded-2xl bg-ivory border border-linen transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-espresso">💬 点击翻看：老客说“没新款我先走了”</span>
+                <span class="signal-badge text-[11px] font-semibold text-burgundy">点击翻看</span>
+              </div>
+              <div class="signal-body hidden mt-2.5 pt-2.5 border-t border-linen text-xs text-espresso leading-relaxed space-y-1.5">
+                <p class="text-sage font-bold">“姐，你先别急着走！你上个月拿的那件焦糖大衣最近穿得多吗？我刚拿店里这条垂感炭灰阔腿裤配了一下，完全是今年最火的杂志感——你顺手搭一下，等于白捡一套新穿搭！”</p>
+                <p class="text-muted"><strong>底层心理：</strong>帮她盘活衣柜里花过钱的旧衣，不是在“推销”，是在“帮她赚回本”，防御心瞬间归零。</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- ===== CARD 10: REGULAR HOOK 2 & 3 ===== -->
+        <div class="slide-card" data-step="9">
+          <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3">
+            <div>
+              <span class="text-xs font-bold text-burgundy">🪝 留住老客硬核钩子 ② & ③</span>
+              <h2 class="font-serif text-lg font-bold mt-1">用“私藏特权”和“脱外套场景”制造刚需</h2>
+            </div>
+            <button type="button" class="reveal-card w-full text-left p-3.5 rounded-2xl bg-ivory border border-linen transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-espresso">② 老客专属“孤品私藏”钩子</span>
+                <span class="signal-badge text-[11px] font-semibold text-burgundy">点击翻看</span>
+              </div>
+              <div class="signal-body hidden mt-2 pt-2 border-t border-linen text-xs text-espresso leading-relaxed">
+                “姐，这件双面呢全店就剩最后一件M码，刚好卡你162的黄金比例，我都没挂大门口。今天老客清货价直接给到底，你上身照一下，不合适咱绝不硬留。”
+              </div>
+            </button>
+            <button type="button" class="reveal-card w-full text-left p-3.5 rounded-2xl bg-ivory border border-linen transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-espresso">③ “室内脱外套”刚需反问钩子</span>
+                <span class="signal-badge text-[11px] font-semibold text-burgundy">点击翻看</span>
+              </div>
+              <div class="signal-body hidden mt-2 pt-2 border-t border-linen text-xs text-espresso leading-relaxed">
+                “姐你外面这件大衣版型够好了，不用再买外套！但年底聚餐、进暖气房一脱外套，全看内搭撑不撑场面——你试试这件真丝感微高领，脱了外套比别人高级一个度。”
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- ===== CARD 11: HARDCORE PROFIT MATH ===== -->
+        <div class="slide-card" data-step="10">
+          <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
+            <div>
+              <span class="text-xs font-bold text-burgundy">🧮 硬核毛利账本 · 为什么千万别直接单件打 6 折？</span>
+              <h2 class="font-serif text-lg font-bold mt-1">算完这笔账，你再也不会随便降价清货</h2>
+            </div>
+            <p class="text-[11px] text-muted">假设：大衣吊牌 ¥699（成本¥240）+ 滞销内搭吊牌 ¥299（成本¥85）</p>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-2xl bg-roseLight/70 border border-burgundy/25 space-y-1">
+                <div class="font-bold text-burgundy">❌ 蠢做法：单件6折</div>
+                <div class="text-espresso">实收：<strong>¥419</strong></div>
+                <div class="text-espresso">毛利：<strong class="text-burgundy">¥179</strong></div>
+                <div class="text-muted text-[11px]">只清 1 件，内搭继续积压</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-sageLight/90 border border-sage/35 space-y-1">
+                <div class="font-bold text-sage">✅ 硬核：9折+¥99换购</div>
+                <div class="text-espresso">实收：<strong>¥728</strong></div>
+                <div class="text-espresso">毛利：<strong class="text-sage">¥403 (+125%)</strong></div>
+                <div class="text-muted text-[11px]">一次清 2 件，毛利率 55.4%！</div>
+              </div>
+            </div>
+            <div class="p-3 rounded-2xl bg-goldLight/70 border border-gold/30 text-xs text-espresso leading-relaxed">
+              💡 <strong>买手铁律：</strong>给顾客<strong>“占大便宜的体感”</strong>（¥299内搭只要¥99），同时牢牢守住主商品价格锚点，毛利直接翻倍！
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== CARD 12: 3-TIER CLEARANCE MATRIX ===== -->
+        <div class="slide-card" data-step="11">
+          <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
+            <div>
+              <span class="text-xs font-bold text-burgundy">📐 门店库存分层清货矩阵（点选切换策略）</span>
+              <h2 class="font-serif text-lg font-bold mt-1">千万别“全场一刀切打折”！三类货三种打法</h2>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-tier="A" class="tier-tab py-2 rounded-xl text-xs font-semibold border transition pill-active">A类·顺码款</button>
+              <button type="button" data-tier="B" class="tier-tab py-2 rounded-xl text-xs font-semibold border transition pill-idle">B类·微滞销</button>
+              <button type="button" data-tier="C" class="tier-tab py-2 rounded-xl text-xs font-semibold border transition pill-idle">C类·断码尾</button>
+            </div>
+            <div id="tierCardBody" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- ===== CARD 13: BROKEN SIZE S / XL DIGESTION ===== -->
+        <div class="slide-card" data-step="12">
+          <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
+            <div>
+              <span class="text-xs font-bold text-burgundy">🎯 断码攻坚 · S 码与 XL 码的高阶消化术</span>
+              <h2 class="font-serif text-lg font-bold mt-1">不会卖极码的店长，利润全烂在仓库里</h2>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3.5 rounded-2xl bg-ivory border border-linen">
+                <div class="font-bold text-espresso mb-1">🔹 消化 XL / XXL 码：绝不提“大码”，只讲“廓形余量感”</div>
+                <p class="text-muted leading-relaxed">把 XL 针织/卫衣/大衣卖给平时穿 M/L 的客：<strong>“2026今年流行肩线微落、衣身留一点空气感，里面还能叠穿白衬衫不显紧绷，配条细腰带或敞开穿巨显瘦！”</strong></p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-ivory border border-linen">
+                <div class="font-bold text-espresso mb-1">🔸 消化 S 码：主打“短上衣+高腰裤纸片人比例”</div>
+                <p class="text-muted leading-relaxed">把 S 码内搭/短外套配高腰阔腿裤，锁死 20–35 岁小骨架客群，话术强调<strong>“收腰不拖沓，小个子穿出 170 腿长”</strong>。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== CARD 14: MOMENTS & 1V1 COPY (COPYABLE) ===== -->
+        <div class="slide-card" data-step="13">
+          <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
+            <div>
+              <span class="text-xs font-bold text-burgundy">📱 零成本召回老客 · 高级感清货朋友圈/私聊文案</span>
+              <h2 class="font-serif text-lg font-bold mt-1">发“大清仓”掉价，发“孤品配好套”才有人来</h2>
+            </div>
+            <div id="copyableMoments" class="p-3.5 rounded-2xl bg-ivory border border-linen text-xs text-espresso leading-relaxed">
+              【老客私享 · 12月孤品搭配局】<br>
+              年底聚会多，挑了 6 件全店仅剩 1 件的质感孤品（双面呢/软雾绒/缎面半裙），已经帮大家按 2026 最显瘦的叠穿公式配好了内搭✨<br>
+              不搞大清仓，老客自带旧外套来配也行，单品直接礼遇价 + ¥99 换购质感打底。留码私我报身高体重，先到先留～
+            </div>
+            <button type="button" id="copyMomentsBtn" class="w-full py-2.5 rounded-2xl bg-espresso text-ivory text-xs font-semibold hover:opacity-90 transition">
+              📋 一键复制这段文案（今晚/明早直接发）
+            </button>
+          </div>
+        </div>
+
+        <!-- ===== CARD 15: DAILY 10-MIN WAR ROOM RHYTHM ===== -->
+        <div class="slide-card" data-step="14">
+          <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
+            <div>
+              <span class="text-xs font-bold text-burgundy">⏱️ 淡季清货期 · 每天 10 分钟门店防冷场节奏</span>
+              <h2 class="font-serif text-lg font-bold mt-1">客流少的时候，顶级店长都在干这 3 件事</h2>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="p-3 rounded-2xl bg-ivory border border-linen">
+                <div class="font-bold text-espresso">🌅 开店前 5 分钟：换 1 套入口模特“叠穿/围巾”</div>
+                <p class="text-muted mt-0.5">拍 1 张自然光全身照 + 15 秒转身小视频备用。</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-ivory border border-linen">
+                <div class="font-bold text-espresso">☀️ 下午 2 点冷场期：精准私发 5 位老客</div>
+                <p class="text-muted mt-0.5">不群发广告！带名字发：“姐，刚配出这套特别适合搭你上次买的大衣，就剩一件你的码，路过进来试一下～”</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-sageLight/80 border border-sage/25">
+                <div class="font-bold text-sage">🌙 晚班前：把卖掉的孤品空位立刻补成“3件组货”</div>
+                <p class="text-espresso mt-0.5">永远保持卖场有“限量成套”的精品呼吸感，绝不留空洞破败位。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== CARD 16: HARDCORE QUIZ 1 ===== -->
+        <div class="slide-card" data-step="15">
+          <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
+            <div>
+              <span class="text-xs font-bold text-burgundy">🔥 硬核店长博弈 1 / 4（无送分项）</span>
+              <h2 class="font-serif text-base font-bold mt-1 leading-snug">消费过3次的老客进店扫了30秒，笑着说：“哎呀你们还没上新款呀，那我下周再来吧。”你立刻怎么接？</h2>
+            </div>
+            <div id="quiz1Options" class="space-y-2"></div>
+            <div id="quiz1Feedback"></div>
+          </div>
+        </div>
+
+        <!-- ===== CARD 17: HARDCORE QUIZ 2 ===== -->
+        <div class="slide-card" data-step="16">
+          <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
+            <div>
+              <span class="text-xs font-bold text-burgundy">🔥 硬核店长博弈 2 / 4（毛利算账）</span>
+              <h2 class="font-serif text-base font-bold mt-1 leading-snug">吊牌¥799（成本¥260）的大衣剩3件，旁边压着成本¥70的滞销打底。老客看中大衣，直接砍价：“清货期了，6折（¥479）给我吧。”最优反杀是？</h2>
+            </div>
+            <div id="quiz2Options" class="space-y-2"></div>
+            <div id="quiz2Feedback"></div>
+          </div>
+        </div>
+
+        <!-- ===== CARD 18: HARDCORE QUIZ 3 ===== -->
+        <div class="slide-card" data-step="17">
+          <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
+            <div>
+              <span class="text-xs font-bold text-burgundy">🔥 硬核店长博弈 3 / 4（断码攻坚）</span>
+              <h2 class="font-serif text-base font-bold mt-1 leading-snug">一件很显白的燕麦羊毛开衫全店只剩 XL，进店 38 岁老客平时穿 M 码，摸了很久遗憾说：“颜色太喜欢了，可惜码大了。”怎么接成交率最高？</h2>
+            </div>
+            <div id="quiz3Options" class="space-y-2"></div>
+            <div id="quiz3Feedback"></div>
+          </div>
+        </div>
+
+        <!-- ===== CARD 19: HARDCORE QUIZ 4 ===== -->
+        <div class="slide-card" data-step="18">
+          <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
+            <div>
+              <span class="text-xs font-bold text-burgundy">🔥 硬核店长博弈 4 / 4（清货期陈列）</span>
+              <h2 class="font-serif text-base font-bold mt-1 leading-snug">门店接下来 10 天都不会上新，70% 是冬装尾货，自然客流腰斩。以下 3 个零预算调改方案，哪个最能拉高进店停留时长与连带率？</h2>
+            </div>
+            <div id="quiz4Options" class="space-y-2"></div>
+            <div id="quiz4Feedback"></div>
+          </div>
+        </div>
+
+        <!-- ===== CARD 20: TOMORROW ACTIONS & CHECK-IN ===== -->
+        <div class="slide-card" data-step="19">
+          <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-xs font-bold text-sage">🎉 Day 2 硬核课通关！</span>
+                <h2 class="font-serif text-lg font-bold mt-0.5">勾选明日清货实战 + 一键打卡</h2>
+              </div>
+              <span class="text-2xl">🥂</span>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-ivory border border-linen cursor-pointer">
+                <input type="checkbox" class="action-chk mt-0.5 accent-burgundy w-4 h-4 shrink-0" data-label="挑1件压货深色旧大衣，用「白边叠穿+10%酒红围巾」重搭上入口模特并拍实拍图" />
+                <span class="text-espresso leading-relaxed">挑 1 件压货深色旧大衣，用<strong>「三层露边+10%酒红」</strong>重搭上入口模特并拍实拍图</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-ivory border border-linen cursor-pointer">
+                <input type="checkbox" class="action-chk mt-0.5 accent-burgundy w-4 h-4 shrink-0" data-label="对2位老客实战「衣柜续命法/孤品私藏钩子」，并尝试用「9折+99换购」保住毛利" />
+                <span class="text-espresso leading-relaxed">对 2 位老客实战<strong>「衣柜续命/孤品钩子」</strong>，遇砍价用<strong>「9折+¥99换购」</strong>替代单件深折</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-ivory border border-linen cursor-pointer">
+                <input type="checkbox" class="action-chk mt-0.5 accent-burgundy w-4 h-4 shrink-0" data-label="下午冷场期发1条「非清仓感孤品搭配」朋友圈或精准私发5位老客" />
+                <span class="text-espresso leading-relaxed">下午冷场期发 1 条<strong>「孤品搭配局」</strong>朋友圈，或带名字精准私发 5 位老客</span>
+              </label>
+            </div>
+
+            <div>
+              <div class="text-xs font-semibold text-espresso mb-1.5">今天硬核度体感如何？</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" data-val="刚好过瘾" class="fb-btn py-2 rounded-xl text-xs font-semibold border transition pill-active">刚好过瘾</button>
+                <button type="button" data-val="还能更硬核" class="fb-btn py-2 rounded-xl text-xs font-semibold border transition pill-idle">还能更硬核</button>
+                <button type="button" data-val="稍微有点难" class="fb-btn py-2 rounded-xl text-xs font-semibold border transition pill-idle">稍微有点难</button>
+              </div>
+            </div>
+
+            <div>
+              <textarea id="painNote" rows="2" placeholder="可选：今天试了哪招最有效？或者明天还想解决什么具体卡点（如：某类单品卖不动/大单砍价/发微信没人回）..." class="w-full rounded-2xl border border-linen bg-ivory p-3 text-xs text-espresso focus:outline-none focus:border-burgundy"></textarea>
+            </div>
+
+            <button type="button" id="copyReportBtn" class="w-full py-3 rounded-2xl bg-burgundy text-white text-sm font-bold shadow hover:opacity-95 transition">
+              📋 一键复制 Day 2 打卡报告（解锁 Day 3）
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Prev / Next Bar -->
+        <div class="flex items-center justify-between gap-2.5 mt-4">
+          <button type="button" id="prevBtn" class="px-4 py-2.5 rounded-2xl bg-white border border-linen text-xs font-semibold text-espresso disabled:opacity-35 transition">
+            ← 上一张
+          </button>
+          <button type="button" id="nextBtn" class="flex-1 py-2.5 rounded-2xl bg-espresso text-ivory text-xs font-semibold transition">
+            开始刷课（20卡）→
+          </button>
+        </div>
+
+      </div>
+
+      <!-- ========== DAY 1 HISTORY REVIEW PANE ========== -->
+      <div id="pane-day1" class="day-pane hidden space-y-3">
+        <div class="bg-white rounded-3xl p-4 border border-linen card-shadow space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-sage">✅ Day 1 已通关 · 4/4 全对</span>
+            <span class="text-[11px] text-muted">核心精华复习卡</span>
+          </div>
+          <h2 class="font-serif text-base font-bold text-espresso">进店 5 秒识人 × 20–50 岁高信任破冰</h2>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 border border-linen card-shadow space-y-2.5 text-xs">
+          <div class="font-bold text-burgundy">🔍 黄金 5 秒识人 3 信号</div>
+          <div class="p-2.5 rounded-xl bg-ivory border border-linen"><strong>① 看鞋包首饰：</strong>真皮/极简金饰→直推双面呢/羊绒高客单；潮流运动鞋→推2026叠穿出片感。</div>
+          <div class="p-2.5 rounded-xl bg-ivory border border-linen"><strong>② 盯手部动作：</strong>先翻吊牌→算穿率与组合换购；先摸面料→讲含毛量、走线与上身轻重。</div>
+          <div class="p-2.5 rounded-xl bg-ivory border border-linen"><strong>③ 抓停留 5 秒：</strong>前 30 秒绝不紧逼；停留超 5 秒立刻递配好色的内搭/围巾切入。</div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 border border-linen card-shadow space-y-2.5 text-xs">
+          <div class="font-bold text-burgundy">👗 2026 冬跨龄 4 套爆款图库回顾</div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="rounded-2xl overflow-hidden border border-linen bg-sand">
+              <img src="assets/day01/look_grey.jpg" alt="炭灰格雷系" class="w-full h-36 object-cover object-top" />
+              <div class="p-2 text-[11px] font-semibold text-espresso">20–32岁 · 炭灰格雷叠穿</div>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-linen bg-sand">
+              <img src="assets/day01/look_oatmeal.jpg" alt="燕麦静奢风" class="w-full h-36 object-cover object-top" />
+              <div class="p-2 text-[11px] font-semibold text-espresso">30–42岁 · 燕麦静奢双面呢</div>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-linen bg-sand">
+              <img src="assets/day01/look_maillard.jpg" alt="美拉德贵气风" class="w-full h-36 object-cover object-top" />
+              <div class="p-2 text-[11px] font-semibold text-espresso">38–50岁 · 美拉德缎面贵气</div>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-linen bg-sand">
+              <img src="assets/day01/look_puffer.jpg" alt="轻盈短羽绒" class="w-full h-36 object-cover object-top" />
+              <div class="p-2 text-[11px] font-semibold text-espresso">全龄通吃 · 漏斗领短羽绒</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 border border-linen card-shadow space-y-2 text-xs">
+          <div class="font-bold text-burgundy">💬 破“随便看看”3 步无压公式</div>
+          <p class="text-espresso leading-relaxed">① <strong>松绑降防</strong>（您先随便逛，有需要喊我）→ ② <strong>赞美局部细节</strong>（您这双靴子配今年垂感阔腿裤绝了）→ ③ <strong>二选一场景提问</strong>（看通勤干练还是周末松弛感？）。</p>
         </div>
       </div>
 
-      <!-- Bottom Deck Navigation -->
-      <div class="mt-4 flex items-center gap-2.5">
-        <button type="button" id="prevBtn" class="px-4 py-3 rounded-2xl bg-white border border-linen text-xs font-semibold text-muted disabled:opacity-40 transition whitespace-nowrap">
-          ← 上一页
-        </button>
-        <button type="button" id="nextBtn" class="flex-1 py-3 rounded-2xl bg-espresso text-ivory text-sm font-semibold shadow-sm hover:bg-burgundy transition">
-          开始刷课（20卡）→
-        </button>
-      </div>
     </section>
 
-    <!-- ==================== TAB 2: TOOLBOX + 60-DAY ROADMAP ==================== -->
+    <!-- ==================== TAB 2: TOOLBOX ==================== -->
     <section id="panel-toolbox" class="tab-panel hidden space-y-4">
-      <!-- Day 1 Unlocked Quick Ref -->
-      <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-2.5 text-xs">
+
+      <!-- Quick Ref Card: Day 2 -->
+      <div class="bg-white rounded-3xl p-4 border border-linen card-shadow space-y-2.5 text-xs">
         <div class="flex items-center justify-between">
-          <span class="font-bold text-burgundy bg-roseLight px-2.5 py-1 rounded-full">📌 Day 1 跨龄破冰速查卡</span>
-          <span class="text-[11px] text-muted">店里随时翻看</span>
+          <span class="font-serif font-bold text-sm text-espresso">📌 Day 2 清货破局速查卡</span>
+          <span class="px-2 py-0.5 rounded-full bg-burgundy text-white text-[10px] font-semibold">今日解锁</span>
         </div>
-        <div class="p-3 rounded-2xl bg-ivory border border-linen space-y-1.5 text-espresso leading-relaxed">
-          <div><strong>20+：</strong>夸松弛出片，递酒红围巾/白衬衫（忌夸耐穿）</div>
-          <div><strong>30+：</strong>夸轻盈多穿，递双褶垂感裤（忌贴身紧逼）</div>
-          <div><strong>40+：</strong>夸提气色/肩线正，递香槟缎面（绝不说显年轻/遮肚子）</div>
-        </div>
+        <div class="p-2.5 rounded-xl bg-ivory border border-linen"><strong>伪上新三件套：</strong>白府绸露1cm边 + 缎面光泽对冲 + 10%酒红焦点，每72h换一次入口主色。</div>
+        <div class="p-2.5 rounded-xl bg-ivory border border-linen"><strong>老客留店3钩子：</strong>衣柜续命法（配她旧大衣）· 孤品私藏锚点 · 室内脱外套刚需反问。</div>
+        <div class="p-2.5 rounded-xl bg-sageLight/80 border border-sage/25"><strong>保毛利口诀：</strong>绝不单件直接6折！用<strong>「9折 + ¥99换购滞销内搭」</strong>，毛利翻倍还清2件。</div>
       </div>
 
-      <!-- Tool 1: Rack Density Checker -->
-      <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-3.5">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-burgundy bg-roseLight px-2.5 py-1 rounded-full">🛍️ 巡店单杆密度自测</span>
-          <span class="text-[11px] text-muted">防大卖场感</span>
+      <!-- Bundle vs Single Discount Profit Simulator (NEW in Day 2) -->
+      <div class="bg-white rounded-3xl p-4 border border-linen card-shadow space-y-3">
+        <div>
+          <span class="text-xs font-bold text-burgundy">🧮 换购组合 vs 单件打折 · 毛利秒算器</span>
+          <p class="text-[11px] text-muted mt-0.5">谈价前按一下，秒看「9折+换购」比「单件深折」多赚多少</p>
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label for="rackLen" class="block text-[11px] text-muted mb-1">货杆长度 (米)</label>
-            <input id="rackLen" type="number" min="0.5" max="4" step="0.1" value="1.2" class="w-full rounded-xl border border-linen bg-ivory px-3 py-2 text-sm font-bold text-espresso focus:outline-none focus:border-burgundy">
-          </div>
-          <div>
-            <label for="rackCount" class="block text-[11px] text-muted mb-1">挂冬装件数</label>
-            <input id="rackCount" type="number" min="1" max="50" value="16" class="w-full rounded-xl border border-linen bg-ivory px-3 py-2 text-sm font-bold text-espresso focus:outline-none focus:border-burgundy">
-          </div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <label class="block">
+            <span class="text-muted text-[11px]">主商品吊牌 (¥)</span>
+            <input id="bMainPrice" type="number" value="699" class="mt-1 w-full rounded-xl border border-linen bg-ivory px-2.5 py-1.5 font-semibold" />
+          </label>
+          <label class="block">
+            <span class="text-muted text-[11px]">主商品成本 (¥)</span>
+            <input id="bMainCost" type="number" value="240" class="mt-1 w-full rounded-xl border border-linen bg-ivory px-2.5 py-1.5 font-semibold" />
+          </label>
+          <label class="block">
+            <span class="text-muted text-[11px]">换购价 (¥)</span>
+            <input id="bAddPrice" type="number" value="99" class="mt-1 w-full rounded-xl border border-linen bg-ivory px-2.5 py-1.5 font-semibold" />
+          </label>
+          <label class="block">
+            <span class="text-muted text-[11px]">滞销品成本 (¥)</span>
+            <input id="bAddCost" type="number" value="85" class="mt-1 w-full rounded-xl border border-linen bg-ivory px-2.5 py-1.5 font-semibold" />
+          </label>
         </div>
-        <div id="rackAdvice" class="rounded-2xl p-3 text-xs font-medium leading-relaxed"></div>
+        <div id="bundleCompareOut" class="grid grid-cols-2 gap-2 text-xs"></div>
       </div>
 
-      <!-- Tool 2: Margin & Discount Calculator -->
-      <div class="bg-white rounded-3xl p-5 border border-linen card-shadow space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-sage bg-sageLight px-2.5 py-1 rounded-full">🧮 3秒算清折扣底线</span>
-          <span class="text-[11px] text-muted">随时可查</span>
+      <!-- Single Item Discount Margin Calculator -->
+      <div class="bg-white rounded-3xl p-4 border border-linen card-shadow space-y-3">
+        <div>
+          <span class="text-xs font-bold text-burgundy">💰 单品折扣毛利速算器</span>
         </div>
-        <div class="grid grid-cols-3 gap-2.5">
-          <div>
-            <label for="calcCost" class="block text-[11px] text-muted mb-1">拿货价</label>
-            <input id="calcCost" type="number" min="0" value="220" class="w-full rounded-xl border border-linen bg-ivory px-2.5 py-2 text-sm font-bold text-espresso focus:outline-none focus:border-burgundy">
-          </div>
-          <div>
-            <label for="calcPrice" class="block text-[11px] text-muted mb-1">门店标价</label>
-            <input id="calcPrice" type="number" min="1" value="699" class="w-full rounded-xl border border-linen bg-ivory px-2.5 py-2 text-sm font-bold text-espresso focus:outline-none focus:border-burgundy">
-          </div>
-          <div>
-            <label for="calcDiscount" class="block text-[11px] text-muted mb-1">打几折</label>
-            <input id="calcDiscount" type="number" min="1" max="10" step="0.1" value="8.8" class="w-full rounded-xl border border-linen bg-ivory px-2.5 py-2 text-sm font-bold text-espresso focus:outline-none focus:border-burgundy">
-          </div>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <label class="block">
+            <span class="text-muted text-[11px]">成本 (¥)</span>
+            <input id="calcCost" type="number" value="240" class="mt-1 w-full rounded-xl border border-linen bg-ivory px-2.5 py-1.5 font-semibold" />
+          </label>
+          <label class="block">
+            <span class="text-muted text-[11px]">吊牌 (¥)</span>
+            <input id="calcPrice" type="number" value="699" class="mt-1 w-full rounded-xl border border-linen bg-ivory px-2.5 py-1.5 font-semibold" />
+          </label>
+          <label class="block">
+            <span class="text-muted text-[11px]">折扣 (折)</span>
+            <input id="calcDiscount" type="number" step="0.5" value="8.5" class="mt-1 w-full rounded-xl border border-linen bg-ivory px-2.5 py-1.5 font-semibold" />
+          </label>
         </div>
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <button type="button" data-disc="10" class="disc-preset text-xs px-2.5 py-1 rounded-lg border border-linen bg-ivory">正价</button>
-          <button type="button" data-disc="9" class="disc-preset text-xs px-2.5 py-1 rounded-lg border border-linen bg-ivory">9折</button>
-          <button type="button" data-disc="8.5" class="disc-preset text-xs px-2.5 py-1 rounded-lg border border-linen bg-ivory">8.5折</button>
-          <button type="button" data-disc="7.5" class="disc-preset text-xs px-2.5 py-1 rounded-lg border border-linen bg-ivory">7.5折</button>
-          <button type="button" data-disc="6" class="disc-preset text-xs px-2.5 py-1 rounded-lg border border-linen bg-ivory">6折清仓</button>
+        <div class="flex gap-1.5">
+          <button type="button" data-disc="9" class="disc-preset flex-1 py-1 rounded-lg bg-ivory border border-linen text-[11px] font-medium">9折</button>
+          <button type="button" data-disc="8" class="disc-preset flex-1 py-1 rounded-lg bg-ivory border border-linen text-[11px] font-medium">8折</button>
+          <button type="button" data-disc="7" class="disc-preset flex-1 py-1 rounded-lg bg-ivory border border-linen text-[11px] font-medium">7折</button>
+          <button type="button" data-disc="6" class="disc-preset flex-1 py-1 rounded-lg bg-ivory border border-linen text-[11px] font-medium">6折</button>
         </div>
-        <div class="grid grid-cols-3 gap-2">
-          <div class="rounded-2xl bg-ivory border border-linen p-3 text-center">
-            <div class="text-[10px] text-muted">折后价</div>
-            <div id="resFinalPrice" class="text-base font-bold text-espresso mt-0.5">¥615</div>
-          </div>
-          <div class="rounded-2xl bg-ivory border border-linen p-3 text-center">
-            <div class="text-[10px] text-muted">赚多少</div>
-            <div id="resProfit" class="text-base font-bold text-sage mt-0.5">¥395</div>
-          </div>
-          <div class="rounded-2xl bg-ivory border border-linen p-3 text-center">
-            <div class="text-[10px] text-muted">毛利率</div>
-            <div id="resMargin" class="text-base font-bold text-burgundy mt-0.5">64.2%</div>
-          </div>
+        <div class="grid grid-cols-3 gap-2 text-center bg-ivory rounded-2xl p-2.5 border border-linen">
+          <div><div class="text-[10px] text-muted">实收价</div><div id="resFinalPrice" class="text-sm font-bold text-espresso">¥594</div></div>
+          <div><div class="text-[10px] text-muted">单件毛利</div><div id="resProfit" class="text-sm font-bold text-sage">¥354</div></div>
+          <div><div class="text-[10px] text-muted">毛利率</div><div id="resMargin" class="text-sm font-bold text-burgundy">59.6%</div></div>
         </div>
         <div id="calcAdvice" class="rounded-2xl p-3 text-xs font-medium bg-sageLight text-sage"></div>
       </div>
 
-      <!-- Collapsible 60-Day 12-Unit Master Roadmap -->
-      <div class="bg-white rounded-3xl border border-linen card-shadow overflow-hidden">
-        <button type="button" id="toggleRoadmapBtn" class="w-full p-4 flex items-center justify-between text-left">
+      <!-- Rack Density Self-Checker -->
+      <div class="bg-white rounded-3xl p-4 border border-linen card-shadow space-y-3">
+        <div>
+          <span class="text-xs font-bold text-burgundy">🧥 冬装陈列挂杆密度自检仪</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <label class="block">
+            <span class="text-muted text-[11px]">挂杆长度 (米)</span>
+            <input id="rackLen" type="number" step="0.1" value="1.2" class="mt-1 w-full rounded-xl border border-linen bg-ivory px-2.5 py-1.5 font-semibold" />
+          </label>
+          <label class="block">
+            <span class="text-muted text-[11px]">当前挂衣数 (件)</span>
+            <input id="rackCount" type="number" value="15" class="mt-1 w-full rounded-xl border border-linen bg-ivory px-2.5 py-1.5 font-semibold" />
+          </label>
+        </div>
+        <div id="rackAdvice" class="rounded-2xl p-3 text-xs font-medium leading-relaxed"></div>
+      </div>
+
+      <!-- Collapsible 60-Lesson Master Roadmap -->
+      <div class="bg-white rounded-3xl p-4 border border-linen card-shadow">
+        <button type="button" id="toggleRoadmapBtn" class="w-full flex items-center justify-between text-left">
           <div>
-            <div class="text-xs font-bold text-espresso">🗺️ 60课 · 12单元进阶总纲（陈列占30%）</div>
-            <div class="text-[11px] text-muted mt-0.5">当前进度：Day 1 / 60（U1 跨龄识人与破冰）</div>
+            <span class="font-serif font-bold text-sm text-espresso">🗺️ 60天衣境主理人路线图</span>
+            <span class="block text-[11px] text-muted mt-0.5">当前进度：Day 2 / 60（12单元 · VM陈列占30%）</span>
           </div>
-          <span id="roadmapChevron" class="text-xs font-bold text-burgundy shrink-0">展开 ▾</span>
+          <span id="roadmapChevron" class="text-xs font-semibold text-burgundy shrink-0">展开 ▾</span>
         </button>
-        <div id="roadmapBody" class="hidden px-4 pb-4 space-y-2.5 text-xs border-t border-linen pt-3">
-          <div class="p-3 rounded-2xl bg-roseLight/60 border border-burgundy/20">
-            <div class="font-bold text-burgundy mb-1">第一阶 · 实战提效（Day 1–20）</div>
-            <p class="text-espresso leading-relaxed">U1 跨龄识人与2026爆款审美 · U2 多风格卖场陈列基本功(VM①) · U3 高客单面料与低退换 · U4 6大身形改搭与滞销盘活(VM②)</p>
-          </div>
-          <div class="p-3 rounded-2xl bg-ivory border border-linen">
-            <div class="font-bold text-espresso mb-1">第二阶 · 经营进阶（Day 21–40）</div>
-            <p class="text-muted leading-relaxed">U5 节日战袍美学与橱窗吸客(VM③) · U6 核心数据与利润算账 · U7 私域分层“货找人” · U8 面料洗护排雷与棘手客诉兜底</p>
-          </div>
-          <div class="p-3 rounded-2xl bg-ivory border border-linen">
-            <div class="font-bold text-espresso mb-1">第三阶 · 主理人全盘（Day 41–60）</div>
-            <p class="text-muted leading-relaxed">U9 季末清仓与早春陈列过渡(VM④) · U10 买手选品与档口博弈 · U11 独立个体店筹备与空间陈列(VM⑤) · U12 风控合规与毕业沙盘</p>
-          </div>
+        <div id="roadmapBody" class="hidden mt-3 pt-3 border-t border-linen space-y-1.5 text-xs">
+          <div class="p-2.5 rounded-xl bg-sageLight/70 border border-sage/25"><strong>U1 跨龄破冰与2026爆款重构（Day 1–5）：</strong>Day 1 ✅ · Day 2 🔥清货破局与60-30-10 · Day 3 试衣间成交 · Day 4 异议攻防 · Day 5 复盘</div>
+          <div class="p-2.5 rounded-xl bg-ivory border border-linen"><strong>U2 视觉陈列 VM 核心（Day 6–10）：</strong>黄金动线 · 橱窗吸客 · 色彩韵律 · 灯光呼吸感</div>
+          <div class="p-2.5 rounded-xl bg-ivory border border-linen"><strong>U3–U4 高阶搭配与连带率（Day 11–20）：</strong>跨龄身材扬长避短 · 一衣多穿 · 客单价翻倍组货</div>
+          <div class="p-2.5 rounded-xl bg-ivory border border-linen"><strong>U5–U6 买手选品与库存周转（Day 21–30）：</strong>OTB采买结构 · 畅滞销诊断 · 清货利润保护</div>
+          <div class="p-2.5 rounded-xl bg-ivory border border-linen"><strong>U7–U9 私域复购与视觉升级（Day 31–45）：</strong>老客分层唤醒 · 手机实拍大片 · 节日大促陈列</div>
+          <div class="p-2.5 rounded-xl bg-ivory border border-linen"><strong>U10–U12 独立主理人开店实战（Day 46–60）：</strong>选址测算 · 首批组货盘 · 财务损益与单店盈利模型</div>
         </div>
       </div>
+
     </section>
 
   </main>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-espresso text-ivory text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
-    已复制
-  </div>
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-espresso text-ivory text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap"></div>
 
   <script>
+    const STORAGE_KEY = 'yijing_atelier_day02_v1';
     const TOTAL_STEPS = 20;
-    const STORAGE_KEY = 'yijing_atelier_day01_v1';
-    const state = {
+
+    let state = {
       step: 0,
-      activeAge: '20s',
-      activeComp: 'friend',
+      activeColor: 'dark',
+      activeTier: 'A',
       focusAreas: new Set(),
-      quizAnswers: {},
       checkedActions: new Set(),
+      quizAnswers: {},
       feel: '刚好过瘾',
       painNote: ''
     };
@@ -696,67 +739,77 @@
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       if (typeof saved.step === 'number' && saved.step >= 0 && saved.step < TOTAL_STEPS) state.step = saved.step;
       if (saved.quizAnswers) state.quizAnswers = saved.quizAnswers;
+      if (saved.feel) state.feel = saved.feel;
+      if (saved.painNote) state.painNote = saved.painNote;
     } catch (e) {}
 
     function persist() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ step: state.step, quizAnswers: state.quizAnswers }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          step: state.step,
+          quizAnswers: state.quizAnswers,
+          feel: state.feel,
+          painNote: state.painNote
+        }));
       } catch (e) {}
     }
 
     const VOICE_SCRIPTS = [
-      '欢迎来到衣境主理人正式第一课。今天二十张实战卡只打透一件事：进店五秒识人与二十到五十岁跨龄高信任破冰。',
-      '为什么多风格女装店百分之八十的丢单发生在前三十秒？因为把四十岁的话术说给了二十五岁，或者把推销感压在了理性客身上。',
-      '黄金五秒识人第一招：先看鞋包和首饰。真皮包极简金饰直接推高客单羊毛皮毛一体，运动鞋设计感小包切入格雷系松弛叠穿。',
-      '第二招：盯住她的手。先翻吊牌看价格就聊高穿率和满减换购；先搓面料看走线是懂货品质客，直接聊含毛量和版型工艺。',
-      '第三招：看步速和停留五秒窗口。慢逛扫货前三十秒绝不紧逼，一旦她在某件单品前停留超过五秒，立刻顺手递配好色的内搭或围巾。',
-      '看二十到二十九岁实拍：炭灰漏斗领配白衬衫露边和酒红围巾。开口夸松弛出片感，别聊耐穿保暖。',
-      '看三十到三十九岁实拍：燕麦双面呢同色系叠穿。她买单图的是质感、省心和一衣多穿，上班周末都能打。',
-      '看四十到五十岁实拍：巧克力皮毛一体配香槟缎面衬衫。绝不说显年轻或遮肚子，要夸暖色提气色、短款不压身高。',
-      '点击切换不同年龄层，一秒记住每个年龄的绝对禁忌雷区和最容易破冰的黄金单品。',
-      '遇到顾客说随便看看怎么破？第一步退后两步卸掉防御，第二步一句话区域导览建立专业感，第三步三米外余光盯五秒停留再切入。',
-      '永远别问您想看点什么，点击翻看三个高阶破冰钩子：夸身上具体单品、邀请动手摸质感、给一个具体穿着画面。',
-      '遇到闺蜜、老公或母女陪逛怎么破？点击切换，学会把爱挑刺的闺蜜变成盟友，把催走的老公安顿舒服。',
-      '试衣间拉开门帘三秒读心术：手往下扯衣摆是怕显胯，频繁侧身是嫌显壮，凑近看脸是觉得显黑没气色，一眼看穿立刻救场。',
-      '看羽绒服现场救单对比图：熟龄客嫌壮千万别换大一码，帮她拉开拉链、塞衣角抬高腰线、顺手递斜挎包切割胸宽。',
-      '离店前怎么自然加微信不惹烦？别说看新款，用补货第一时间留码、发洗护打理卡这两个利他理由，通过率飙到七成以上。',
-      '第一道店长快判：三十四岁职场客说自己随便看看，你怎么接既不惹烦又不丢单？',
-      '第二道快判：微胖苹果型熟龄客拉上羽绒服拉链嫌虎背熊腰准备走人，怎么救单？',
-      '第三道快判：二十六岁顾客喜欢六百九十九炭灰外套，同行闺蜜插嘴说网上才两百多，怎么破？',
-      '第四道快判：背真皮包的四十二岁顾客不翻吊牌直接搓皮毛一体毛面看走线，第一句怎么开口？',
-      '恭喜正式第一课二十卡全通关！明天店里挑一个小动作落地试试，一键复制报告发给助教即可解锁第二课。'
+      '欢迎进入衣境主理人正式课第二天硬核进阶版：无上新清货期破局，把旧货穿出2026新爆款，并拿下老客留店成交。',
+      '老客进店逛一圈就走，不是没钱买，而是触发了视觉免疫和挑剩感。今天零进货成本，用2026爆款穿法和陈列微调制造伪上新。',
+      '2026秋冬买手数据显示，巧克力棕占比22.5%，炭灰持续走高，西装阔腿裤、缎面半裙和白府绸衬衫是三大飙升单品。你的旧货八成都在流行盘里。',
+      '旧货翻新公式一：三层露边法。领口露1厘米白衬衫边提亮肤色，袖口露2厘米打破呆板，颈间加10%酒红围巾，死气旧大衣一秒变2026杂志感。',
+      '旧货翻新公式二：材质对冲术。清货期最忌一身全哑光。用旧厚针织配香槟缎面半裙，或用旧短羽绒配垂感炭灰西装裤，质感立刻拉满。',
+      '60-30-10滞销旧色抢救器：点击死黑暗灰、老气驼咖或难卖亮色，直接套用2026高级配色比例。',
+      '零成本造伪上新：每72小时换一次入口模特主色调，把中岛改按外套内搭下装成套挂，撤掉廉价大红清仓纸换成米白孤品礼遇卡。',
+      '消除挑剩感的关键：把零散尾货配成三件组货，并在衣架颈部挂上仅剩1件M码可试的吊卡，把断码缺点反转为稀缺捡漏信号。',
+      '留住老客硬核钩子一：衣柜续命法。别提打折，直接提她上个月买过的旧大衣，帮她配一条新裤子或内搭，把推销变成帮她赚回本。',
+      '留住老客钩子二和三：老客专属孤品私藏特权，以及室内暖气房脱外套后的内搭刚需反问，快速把逛街老客按进试衣间。',
+      '硬核毛利账本：大衣单件打6折毛利只有179元，还只清1件；用9折加99元换购滞销内搭，毛利高达403元翻倍多，还一次清掉2件。',
+      '库存分层清货矩阵：A类顺码款守85折底线，B类微滞销做组合换购，C类断码尾货做孤品引流，绝不全场一刀切打折。',
+      '断码攻坚术：卖XL码绝不说这是大码，要说2026流行的廓形余量感，里面能叠穿不紧绷；卖S码主打短上衣配高腰裤的纸片人比例。',
+      '零成本召回老客：发大清仓掉价，发老客私享孤品搭配局才高级。点击按钮一键复制文案，今晚或明早直接发朋友圈。',
+      '淡季清货期防冷场节奏：开店5分钟换一套入口叠穿并拍视频，下午2点带名字精准私发5位老客，晚班前把卖掉的空位立刻补成三件组货。',
+      '硬核店长博弈第一题：老客进店30秒说没上新款下周再来，选出最能当场留人进试衣间的回应。',
+      '硬核店长博弈第二题：老客对799元大衣砍价6折，怎么用换购策略反杀多赚160元以上毛利？',
+      '硬核店长博弈第三题：只剩XL码的燕麦开衫，穿M码的老客很喜欢颜色，怎么接单成交率最高？',
+      '硬核店长博弈第四题：十天不上新、七成尾货时，哪个零预算陈列方案最能拉高停留时长与连带率？',
+      '恭喜通关Day2硬核课！勾选明日实战动作，一键复制打卡报告发给助教，解锁Day3试衣间成交课。'
     ];
 
-    const AGE_DATA = {
-      '20s': {
-        want: '博主松弛感 · 拍照显瘦出片',
-        dont: '忌聊“耐穿/经典/保暖”——听起来像妈妈装',
-        combo: '破冰利器：酒红围巾 / 露边白衬衫'
+    const COLOR_DATA = {
+      dark: {
+        formula: '60% 旧黑/深灰大衣 + 30% 燕麦/米白内搭 + 10% 酒红围巾或金耳环',
+        why: '深色旧货卖不动是因为太沉闷显老。加入大面积米白反光板+10%酒红焦点，25–50岁全龄显白。',
+        hook: '话术：“黑大衣人人都有，但今年高级穿法是领口露白边+酒红提气色，您看完全像换了一件新衣。”'
       },
-      '30s': {
-        want: '质感利落 · 通勤周末一衣多穿',
-        dont: '忌贴身紧逼、忌强推浮夸廉价网红款',
-        combo: '破冰利器：FW26高腰双褶垂坠西装裤'
+      camel: {
+        formula: '60% 旧驼/暗咖外套 + 30% 炭灰阔腿裤/白衬衫 + 10% 巧克力皮包/腰带',
+        why: '老气驼色最怕配纯黑显土！换成2026最火的“驼+炭灰”或“驼+冰蓝/白”，瞬间去黄显高级。',
+        hook: '话术：“驼色配黑早过时了，今年一线大牌都在配炭灰西装裤，既衬肤色又显贵！”'
       },
-      '40s': {
-        want: '提气色 · 显贵体面 · 不压个子',
-        dont: '绝不说“显年轻/遮肚子”！改夸“显气色/肩线正”',
-        combo: '破冰利器：香槟/浅燕麦缎面或羊绒打底'
+      bright: {
+        formula: '60% 炭灰/藏青大衣（压住） + 30% 白色/浅灰下装 + 10% 滞销亮色做内搭/披肩',
+        why: '刺眼亮色（紫/绿/亮粉）单挂必压货，把它缩成“露出10%-20%面积的内搭或肩头披肩”，立刻变买手店点睛款！',
+        hook: '话术：“亮色单穿挑人，但当深色大衣的内搭只露一截领口，冬天在人群里一眼就出挑！”'
       }
     };
 
-    const COMP_DATA = {
-      friend: {
-        risk: '⚠️ 最大风险：闺蜜爱当“军师”挑刺，一句“网上更便宜”直接搅黄整单。',
-        win: '✅ 店长解法：<strong>先夸闺蜜眼光，把她拉成盟友！</strong>“姐妹你眼光真毒，一眼就看出这件肩线正！你帮她把把关，搭这件白衬衫是不是比单穿洋气多了？”'
+    const TIER_DATA = {
+      A: {
+        title: 'A类 · 顺码常青款（双面呢/基础西裤/羊绒）',
+        rule: '底线：绝不低于 8.5–9 折，严禁放清仓区！',
+        play: '作为“利润锚点”留在正价/VIP区，用来带动 B/C 类滞销品做「买A+¥99换购B/C」，锁死全店毛利率。'
       },
-      husband: {
-        risk: '⚠️ 最大风险：老公站着无聊、看价格心疼，一直在旁边催“走吧别买了”。',
-        win: '✅ 店长解法：<strong>先安顿再赞美！</strong>马上请他坐沙发递温水，然后笑着对他说：“哥，嫂子穿这件巧克力短外套气色真好，过年带出去见朋友倍有面儿！”'
+      B: {
+        title: 'B类 · 微滞销中腰款（花色针织/设计感打底/半裙）',
+        rule: '核心打法：不做单件降价，专做「组合打包 / ¥99-159换购池」',
+        play: '直接配进 3 件组货里当内搭或下装，用高吊牌价反衬换购的“占便宜体感”，清货速度比单打7折快3倍。'
       },
-      family: {
-        risk: '⚠️ 最大风险：母女审美完全相反，女儿嫌老气、妈妈嫌太贵不实穿。',
-        win: '✅ 店长解法：<strong>谁掏钱就重点给谁安全感，同时兼顾穿的人体面！</strong>给妈妈摸轻盈面料讲穿率，给女儿看高级配色与版型减龄感。'
+      C: {
+        title: 'C类 · 断码孤品尾货（仅剩1-2件极码/过季款）',
+        rule: '核心打法：现金流优先，包装成「老客专属孤品礼遇」',
+        play: '挂上「仅剩1件·专属码」小牌，哪怕微利/保本出，但只限老客/加微信可享，用它换取老客进店频次与带单连带。'
       }
     };
 
@@ -764,50 +817,50 @@
       q1: {
         containerId: 'quiz1Options',
         feedbackId: 'quiz1Feedback',
-        correct: 'A',
+        correct: 'B',
         options: [
-          { key: 'A', text: '退两步微笑：“好的您慢慢逛，左手边是格雷叠穿，右手边是轻熟双面呢，需要尺码叫我。”余光盯5秒停留再切入。' },
-          { key: 'B', text: '彻底不管她，回前台低头玩手机免得打扰。' },
-          { key: 'C', text: '紧跟身后一步，边走边推销：“这件爆款今天打折很划算！”' }
+          { key: 'A', text: '“新款下周就到啦姐！今天店里老款在做年底特惠，全场低至6折，您可以先捡个漏再走呀！”' },
+          { key: 'B', text: '“姐您先别走！您上月拿的那件焦糖大衣最近穿了吗？我刚用店里这条炭灰阔腿裤和酒红围巾配出2026新穿法，绝配您那件，顺手试2分钟！”' },
+          { key: 'C', text: '“确实最近上新慢了点，不过我们面料都是老牌子信得过的，这几件基础羊绒衫您明年穿也不过时，要不看看？”' }
         ],
-        win: '✅ 满分！30+ 理性客极怕紧逼，退两步卸防御 + 区域导览显专业 + 抓5秒停留二次切入，转化率最高。',
-        lose: '💡 选 A 更好：B 会白丢高意向客，C 贴身推销会把理性客直接逼出门。'
+        win: '✅ 顶级主理人直觉！A 直接谈6折会强化“挑剩感”，C 偏辩解防御；只有 B 用「衣柜续命法」帮她盘活已购旧衣，零防御心把人直接留进试衣间。',
+        lose: '💡 选 B 胜率高出一截：A 一上来提“老款6折”会让老客觉得都是挑剩的；C 解释面料无法打破视觉免疫。B 精准勾连她买过的旧衣，立刻把逛街变刚需。'
       },
       q2: {
         containerId: 'quiz2Options',
         feedbackId: 'quiz2Feedback',
-        correct: 'B',
+        correct: 'C',
         options: [
-          { key: 'A', text: '“冬天羽绒服都显壮，保暖最重要嘛！”' },
-          { key: 'B', text: '“先别拉拉链！敞开穿+内搭塞衣角抬高腰线+搭这只斜挎包，您再看镜子里的瘦度。”' },
-          { key: 'C', text: '“换大一码试试？宽松点把肚子遮住。”' }
+          { key: 'A', text: '“姐，6折真亏本了，老客给您申请7.5折（¥599），这已经是店长最大权限了！”' },
+          { key: 'B', text: '“行吧姐，看在老顾客份上6折（¥479）给您拿走，您下次带闺蜜来帮我多介绍两单！”' },
+          { key: 'C', text: '“姐，这件大衣品质真做不到6折，但我给您一个比6折更划算的方案：大衣按老客8.5折（¥679），旁边这件吊牌¥259的高领打底我直接¥99送您配一套！”' }
         ],
-        win: '✅ 漂亮！用纵向敞穿 + 高腰线 + 斜挎包切割胸宽，3秒让她亲眼看到显瘦，还能顺手连带包包。',
-        lose: '💡 选 B 更好：A 否定顾客审美，C 换大码更显壮且踩中“遮肚子”大忌。'
+        win: '✅ 算账精准！6折单件毛利仅¥219；7.5折虽有¥339但顾客无占便宜感容易跑单；C 方案实收¥778，扣去两件总成本¥330，净赚毛利¥448（比6折多赚¥229），还顺手清了滞销打底！',
+        lose: '💡 选 C 最硬核：算一下毛利账——B 方案毛利仅¥219；A 方案硬扛7.5折容易丢单；C 方案实收¥778、毛利高达¥448（翻倍），还让老客觉得白捡了一件高价打底。'
       },
       q3: {
         containerId: 'quiz3Options',
         feedbackId: 'quiz3Feedback',
-        correct: 'B',
+        correct: 'A',
         options: [
-          { key: 'A', text: '直接反驳闺蜜：“网上两百多都是化纤垃圾，根本不能比！”' },
-          { key: 'B', text: '先夸闺蜜：“姐妹你眼光真准，这个漏斗领确实火！你帮她摸下这 80% 羊毛肩线——网上两百多粘合衬穿两天就塌肩，咱当场试出最显瘦的码零退货折腾。”' },
-          { key: 'C', text: '马上妥协：“既然闺蜜这么说，我直接给你们打 8 折吧！”' }
+          { key: 'A', text: '“姐，今年2026最显瘦的就是这种落肩余量感！穿M码里面只能套薄打底，这件XL里头刚好叠穿白衬衫露1cm边，我帮您把袖口微卷配条细腰带，您看显不显纸片人！”' },
+          { key: 'B', text: '“没关系姐，羊毛开衫洗一洗会稍微缩一点点的，而且冬天里面穿厚毛衣刚好合身，今天断码我再给您便宜50块！”' },
+          { key: 'C', text: '“确实大了一点点，那我帮您问问别的分店还有没有M码，调过来大概3天，我先加您微信到货通知您？”' }
         ],
-        win: '✅ 店长级控场！绝不和闺蜜硬刚，先夸她拉成盟友，再让她亲手摸面料拉开价值差，守住毛利又体面。',
-        lose: '💡 选 B 更好：A 顶撞闺蜜必丢单；C 急着打折反而坐实闺蜜“你家虚高”的判断。'
+        win: '✅ 买手级破局！B 说“缩水/便宜50”透出廉价推销感；C 看似稳妥但跨店调货流失率超70%。A 用2026叠穿美学把XL重塑为“高级廓形余量感”，现场就能锁单！',
+        lose: '💡 选 A 成交率最高：B 提“缩水/降价”会降低品质信任；C 调货等待3天顾客热情大概率冷却。A 直接用2026叠穿+卷袖口技巧把大码变成时髦卖点，当场拿下。'
       },
       q4: {
         containerId: 'quiz4Options',
         feedbackId: 'quiz4Feedback',
-        correct: 'C',
+        correct: 'B',
         options: [
-          { key: 'A', text: '“姐，这件现在做活动特划算，才几百块钱！”' },
-          { key: 'B', text: '“姐，这件特显年轻，穿上去像三十岁！”' },
-          { key: 'C', text: '“姐您真懂货！这件用的是今年爆火的软雾绒肌理，内衬全手工包边特别平整，您单手拎一下分量，挡风又一点不压肩。”' }
+          { key: 'A', text: '把所有尾货集中推到店门口做特卖花车，贴上醒目红底白字“年底大清仓·全场5折起”，先把路人吸引进来再说。' },
+          { key: 'B', text: '每72小时换一次入口模特主色调，把中岛改按“外套+内搭+下装”3件成套挂，撤掉清仓大红纸换成米白「仅剩1件·孤品礼遇」小吊卡。' },
+          { key: 'C', text: '保持原本按品类（大衣区、毛衣区、裤装区）整齐挂法不变，但把最贵的正价新款挪到最里面，把便宜的尾货摆在最前面。' }
         ],
-        win: '✅ 精准命中！不翻吊牌直接摸面料看走线的是典型懂货品质客，夸懂货 + 讲工艺体感，信任瞬间拉满。',
-        lose: '💡 选 C 更好：对懂货品质客一上来谈便宜（A）会拉低档次，说显年轻（B）更是 40+ 大忌。'
+        win: '✅ 视觉陈列满分！A 的花车大红纸会彻底毁掉老客心中的精品档次并拉低客单；C 没打破老客视觉免疫；B 零预算同时解决“伪上新+去挑剩感+拉高连带”三大难题。',
+        lose: '💡 选 B 最有效：A 的红纸花车会吓跑讲究质感的老客、陷入价格战；C 按品类平铺仍会让老客3秒产生视觉免疫。B 用主色切换+成套组货+孤品吊卡，零成本重塑高级感。'
       }
     };
 
@@ -842,7 +895,7 @@
 
       const nextBtn = document.getElementById('nextBtn');
       if (state.step === 0) {
-        nextBtn.textContent = '开始刷课（20卡）→';
+        nextBtn.textContent = '开始硬核刷课（20卡）→';
         nextBtn.classList.remove('hidden');
       } else if (state.step === TOTAL_STEPS - 1) {
         nextBtn.classList.add('hidden');
@@ -857,20 +910,21 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function renderAgeCard() {
-      const d = AGE_DATA[state.activeAge];
-      document.getElementById('ageCardBody').innerHTML = `
-        <div class="p-3 rounded-2xl bg-ivory border border-linen text-xs"><strong class="text-espresso">🎯 核心诉求：</strong><span class="text-muted">${d.want}</span></div>
-        <div class="p-3 rounded-2xl bg-roseLight/70 border border-burgundy/20 text-xs"><strong class="text-burgundy">🚫 绝对雷区：</strong><span class="text-espresso">${d.dont}</span></div>
-        <div class="p-3 rounded-2xl bg-sageLight/80 border border-sage/25 text-xs"><strong class="text-sage">💎 破冰单品：</strong><span class="text-espresso font-medium">${d.combo}</span></div>
+    function renderColorCard() {
+      const d = COLOR_DATA[state.activeColor];
+      document.getElementById('colorCardBody').innerHTML = `
+        <div class="p-3 rounded-2xl bg-sageLight/80 border border-sage/25 text-xs"><strong class="text-sage">📐 60-30-10 公式：</strong><span class="text-espresso font-medium">${d.formula}</span></div>
+        <div class="p-3 rounded-2xl bg-ivory border border-linen text-xs text-muted leading-relaxed">${d.why}</div>
+        <div class="p-3 rounded-2xl bg-goldLight/70 border border-gold/30 text-xs text-espresso leading-relaxed">💬 ${d.hook}</div>
       `;
     }
 
-    function renderCompCard() {
-      const c = COMP_DATA[state.activeComp];
-      document.getElementById('compCardBody').innerHTML = `
-        <div class="p-3 rounded-2xl bg-roseLight/70 border border-burgundy/20 text-xs text-espresso leading-relaxed">${c.risk}</div>
-        <div class="p-3.5 rounded-2xl bg-sageLight/80 border border-sage/25 text-xs text-espresso leading-relaxed">${c.win}</div>
+    function renderTierCard() {
+      const t = TIER_DATA[state.activeTier];
+      document.getElementById('tierCardBody').innerHTML = `
+        <div class="p-3 rounded-2xl bg-ivory border border-linen text-xs font-bold text-espresso">${t.title}</div>
+        <div class="p-3 rounded-2xl bg-roseLight/70 border border-burgundy/20 text-xs text-burgundy font-semibold">${t.rule}</div>
+        <div class="p-3 rounded-2xl bg-sageLight/80 border border-sage/25 text-xs text-espresso leading-relaxed">${t.play}</div>
       `;
     }
 
@@ -889,9 +943,9 @@
         }
         return `
           <button type="button" data-qid="${qid}" data-key="${opt.key}"
-            class="quiz-opt w-full text-left p-3 rounded-2xl border text-xs sm:text-sm flex items-start gap-2.5 transition ${cls}">
+            class="quiz-opt w-full text-left p-3 rounded-2xl border text-xs flex items-start gap-2.5 transition ${cls}">
             <span class="w-5 h-5 rounded-full border border-current flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">${opt.key}</span>
-            <span>${opt.text}</span>
+            <span class="leading-relaxed">${opt.text}</span>
           </button>
         `;
       }).join('');
@@ -910,6 +964,32 @@
       } else {
         fb.innerHTML = '';
       }
+    }
+
+    function updateBundleCompare() {
+      const mp = parseFloat(document.getElementById('bMainPrice').value) || 0;
+      const mc = parseFloat(document.getElementById('bMainCost').value) || 0;
+      const ap = parseFloat(document.getElementById('bAddPrice').value) || 0;
+      const ac = parseFloat(document.getElementById('bAddCost').value) || 0;
+
+      const singleRev = Math.round(mp * 0.6);
+      const singleProf = singleRev - mc;
+      const bundleRev = Math.round(mp * 0.9 + ap);
+      const bundleProf = bundleRev - mc - ac;
+      const diff = bundleProf - singleProf;
+
+      document.getElementById('bundleCompareOut').innerHTML = `
+        <div class="p-2.5 rounded-2xl bg-roseLight/70 border border-burgundy/20">
+          <div class="text-[11px] font-bold text-burgundy">单件打6折</div>
+          <div class="mt-1">实收 ¥${singleRev}</div>
+          <div class="font-bold text-burgundy">毛利 ¥${singleProf}</div>
+        </div>
+        <div class="p-2.5 rounded-2xl bg-sageLight/90 border border-sage/30">
+          <div class="text-[11px] font-bold text-sage">9折 + 换购</div>
+          <div class="mt-1">实收 ¥${bundleRev}</div>
+          <div class="font-bold text-sage">毛利 ¥${bundleProf} (${diff >= 0 ? '+¥' + diff : '-¥' + Math.abs(diff)})</div>
+        </div>
+      `;
     }
 
     function updateRackTool() {
@@ -949,10 +1029,10 @@
         el.textContent = '✅ 健康利润区：能稳稳覆盖房租人工，适合正价或老客微折扣。';
       } else if (margin >= 40) {
         el.className = 'rounded-2xl p-3 text-xs font-medium bg-goldLight text-espresso';
-        el.textContent = '⚠️ 常规促销区：适合买2件连带满减，单件别频繁给这个价。';
+        el.textContent = '⚠️ 常规促销区：适合买2件连带换购，单件别频繁给这个价。';
       } else {
         el.className = 'rounded-2xl p-3 text-xs font-medium bg-roseLight text-burgundy';
-        el.textContent = '🚨 利润预警区：接近保本或亏损，只适合季末断码清库存。';
+        el.textContent = '🚨 利润预警区：接近保本或亏损，只适合C类断码孤品引流。';
       }
     }
 
@@ -968,6 +1048,30 @@
       }, 2200);
     }
 
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(okMsg);
+      } catch (e) {
+        showToast('复制失败，请手动截图或长按复制');
+      }
+      document.body.removeChild(ta);
+    }
+
     // ==================== EVENTS ====================
     document.getElementById('prevBtn').addEventListener('click', () => {
       if (state.step > 0) { state.step--; renderStep(); }
@@ -976,13 +1080,12 @@
       if (state.step < TOTAL_STEPS - 1) { state.step++; renderStep(); }
     });
 
-    // Mobile horizontal swipe support on lesson panel
     let touchStartX = 0;
-    const lessonPanel = document.getElementById('panel-lesson');
-    lessonPanel.addEventListener('touchstart', e => {
+    const day2Pane = document.getElementById('pane-day2');
+    day2Pane.addEventListener('touchstart', e => {
       touchStartX = e.changedTouches[0].screenX;
     }, { passive: true });
-    lessonPanel.addEventListener('touchend', e => {
+    day2Pane.addEventListener('touchend', e => {
       const dx = e.changedTouches[0].screenX - touchStartX;
       if (Math.abs(dx) > 65) {
         if (dx < 0 && state.step < TOTAL_STEPS - 1) { state.step++; renderStep(); }
@@ -1021,6 +1124,24 @@
       });
     });
 
+    document.querySelectorAll('.day-switch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopSpeech();
+        const target = btn.getAttribute('data-day');
+        document.querySelectorAll('.day-switch').forEach(b => {
+          const act = b.getAttribute('data-day') === target;
+          b.classList.toggle('pill-active', act);
+          b.classList.toggle('pill-idle', !act);
+        });
+        document.querySelectorAll('.day-pane').forEach(p => {
+          const isMatch = p.id === 'pane-' + target;
+          p.classList.toggle('active', isMatch);
+          p.classList.toggle('hidden', !isMatch);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
     document.getElementById('toggleRoadmapBtn').addEventListener('click', () => {
       const body = document.getElementById('roadmapBody');
       const chev = document.getElementById('roadmapChevron');
@@ -1041,27 +1162,27 @@
       });
     });
 
-    document.querySelectorAll('.age-tab').forEach(btn => {
+    document.querySelectorAll('.color-tab').forEach(btn => {
       btn.addEventListener('click', () => {
-        state.activeAge = btn.getAttribute('data-age');
-        document.querySelectorAll('.age-tab').forEach(b => {
-          const act = b.getAttribute('data-age') === state.activeAge;
+        state.activeColor = btn.getAttribute('data-color');
+        document.querySelectorAll('.color-tab').forEach(b => {
+          const act = b.getAttribute('data-color') === state.activeColor;
           b.classList.toggle('pill-active', act);
           b.classList.toggle('pill-idle', !act);
         });
-        renderAgeCard();
+        renderColorCard();
       });
     });
 
-    document.querySelectorAll('.comp-tab').forEach(btn => {
+    document.querySelectorAll('.tier-tab').forEach(btn => {
       btn.addEventListener('click', () => {
-        state.activeComp = btn.getAttribute('data-comp');
-        document.querySelectorAll('.comp-tab').forEach(b => {
-          const act = b.getAttribute('data-comp') === state.activeComp;
+        state.activeTier = btn.getAttribute('data-tier');
+        document.querySelectorAll('.tier-tab').forEach(b => {
+          const act = b.getAttribute('data-tier') === state.activeTier;
           b.classList.toggle('pill-active', act);
           b.classList.toggle('pill-idle', !act);
         });
-        renderCompCard();
+        renderTierCard();
       });
     });
 
@@ -1091,6 +1212,7 @@
     document.querySelectorAll('.fb-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.feel = btn.getAttribute('data-val');
+        persist();
         document.querySelectorAll('.fb-btn').forEach(b => {
           const act = b.getAttribute('data-val') === state.feel;
           b.classList.toggle('pill-active', act);
@@ -1099,8 +1221,16 @@
       });
     });
 
-    document.getElementById('painNote').addEventListener('input', e => {
+    const painEl = document.getElementById('painNote');
+    painEl.value = state.painNote || '';
+    painEl.addEventListener('input', e => {
       state.painNote = e.target.value;
+      persist();
+    });
+
+    document.getElementById('copyMomentsBtn').addEventListener('click', () => {
+      const txt = document.getElementById('copyableMoments').innerText.trim();
+      copyText(txt, '高级感孤品文案已复制，可直接发朋友圈！');
     });
 
     document.getElementById('copyReportBtn').addEventListener('click', () => {
@@ -1111,37 +1241,19 @@
       const focusStr = state.focusAreas.size ? Array.from(state.focusAreas).join('、') : '默认均衡';
       const actionStr = state.checkedActions.size ? Array.from(state.checkedActions).join('；') : '暂未勾选';
       const report = [
-        '【衣境主理人 · 正式课 Day 1 打卡】',
-        `• 优先方向：${focusStr}`,
-        `• 店长快判：答 ${answered}/4，对 ${correct} 题${wrongList.length ? '（错题：' + wrongList.join('、') + '）' : ''}`,
+        '【衣境主理人 · 正式课 Day 2 打卡】',
+        `• 本周卡点：${focusStr}`,
+        `• 硬核博弈：答 ${answered}/4，对 ${correct} 题${wrongList.length ? '（错题：' + wrongList.join('、') + '）' : ''}`,
         `• 明日实战：${actionStr}`,
         `• 深度体感：${state.feel}`,
-        `• 门店真实难题：${state.painNote.trim() || '无'}`
+        `• 门店真实反馈：${state.painNote.trim() || '无'}`
       ].join('\n');
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(report).then(() => showToast('Day 1 打卡报告已复制！发给助教解锁 Day 2')).catch(() => fallbackCopy(report));
-      } else {
-        fallbackCopy(report);
-      }
+      copyText(report, 'Day 2 打卡报告已复制！发给助教解锁 Day 3');
     });
 
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Day 1 打卡报告已复制！发给助教解锁 Day 2');
-      } catch (e) {
-        showToast('复制失败，请手动截图反馈');
-      }
-      document.body.removeChild(ta);
-    }
-
+    ['bMainPrice', 'bMainCost', 'bAddPrice', 'bAddCost'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateBundleCompare);
+    });
     ['rackLen', 'rackCount'].forEach(id => {
       document.getElementById(id).addEventListener('input', updateRackTool);
     });
@@ -1157,12 +1269,13 @@
 
     // ==================== INIT ====================
     renderStep();
-    renderAgeCard();
-    renderCompCard();
+    renderColorCard();
+    renderTierCard();
     renderQuiz('q1');
     renderQuiz('q2');
     renderQuiz('q3');
     renderQuiz('q4');
+    updateBundleCompare();
     updateRackTool();
     updateCalculator();
   </script>
