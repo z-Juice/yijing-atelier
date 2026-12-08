@@ -46,6 +46,9 @@
     }
   </script>
   <style>
+    html, body { overscroll-behavior-y: contain; }
+    @keyframes spinOnce { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .spin-anim { animation: spinOnce 0.6s linear infinite; }
     body {
       background-color: #FAF8F5;
       color: #1F1D1B;
@@ -88,9 +91,15 @@
       <nav class="flex items-center gap-1.5 shrink-0" aria-label="主导航">
         <button type="button" data-tab="lesson" class="nav-tab px-3 py-1 rounded-full text-xs font-semibold border transition whitespace-nowrap pill-active">刷课</button>
         <button type="button" data-tab="toolbox" class="nav-tab px-3 py-1 rounded-full text-xs font-semibold border transition whitespace-nowrap pill-idle">工具箱</button>
+        <button type="button" id="refreshBtn" aria-label="刷新最新课程" title="刷新最新课程" class="w-7 h-7 rounded-full bg-white border border-linen text-xs font-bold text-espresso flex items-center justify-center hover:border-burgundy transition shrink-0">↻</button>
       </nav>
     </div>
   </header>
+
+  <!-- Pull-to-Refresh Indicator -->
+  <div id="ptrBar" class="max-w-md mx-auto overflow-hidden transition-all duration-150 flex items-center justify-center text-[11px] font-medium text-muted" style="height:0px;opacity:0;">
+    <span id="ptrText" class="px-3 py-1 rounded-full bg-white border border-linen shadow-sm">↓ 下拉刷新最新课程</span>
+  </div>
 
   <main class="max-w-md w-full mx-auto px-4 pt-3 pb-10">
 
@@ -1266,6 +1275,76 @@
         updateCalculator();
       });
     });
+
+
+    // ==================== PULL-TO-REFRESH & MANUAL REFRESH ====================
+    function forceHardRefresh() {
+      const btn = document.getElementById('refreshBtn');
+      if (btn) btn.classList.add('spin-anim');
+      showToast('正在拉取最新课程...');
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(regs => {
+          regs.forEach(r => r.update().catch(() => {}));
+        }).catch(() => {});
+      }
+      setTimeout(() => {
+        const cleanPath = window.location.pathname;
+        window.location.replace(cleanPath + '?r=' + Date.now());
+      }, 220);
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', forceHardRefresh);
+
+    let ptrStartY = 0;
+    let ptrStartX = 0;
+    let ptrPulling = false;
+    let ptrDist = 0;
+    const ptrBar = document.getElementById('ptrBar');
+    const ptrText = document.getElementById('ptrText');
+
+    window.addEventListener('touchstart', e => {
+      if (window.scrollY <= 2 && e.touches.length === 1) {
+        ptrStartY = e.touches[0].clientY;
+        ptrStartX = e.touches[0].clientX;
+        ptrPulling = true;
+        ptrDist = 0;
+      } else {
+        ptrPulling = false;
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchmove', e => {
+      if (!ptrPulling || e.touches.length !== 1) return;
+      const dy = e.touches[0].clientY - ptrStartY;
+      const dx = e.touches[0].clientX - ptrStartX;
+      if (dy <= 0 || Math.abs(dy) < Math.abs(dx) * 1.35 || window.scrollY > 2) {
+        ptrPulling = false;
+        ptrBar.style.height = '0px';
+        ptrBar.style.opacity = '0';
+        return;
+      }
+      ptrDist = Math.min(88, dy * 0.55);
+      if (ptrDist > 8) {
+        ptrBar.style.height = ptrDist + 'px';
+        ptrBar.style.opacity = String(Math.min(1, ptrDist / 48));
+        ptrText.textContent = ptrDist >= 56 ? '↻ 松开立即刷新最新课' : '↓ 下拉刷新最新课程';
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      if (!ptrPulling) return;
+      ptrPulling = false;
+      if (ptrDist >= 56) {
+        ptrBar.style.height = '44px';
+        ptrBar.style.opacity = '1';
+        ptrText.textContent = '↻ 正在刷新...';
+        forceHardRefresh();
+      } else {
+        ptrBar.style.height = '0px';
+        ptrBar.style.opacity = '0';
+      }
+      ptrDist = 0;
+    }, { passive: true });
 
     // ==================== INIT ====================
     renderStep();
